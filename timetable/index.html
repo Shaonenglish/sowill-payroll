@@ -1849,6 +1849,7 @@ async function loadSheet(silent){
     SHEET.teachers = r.teachers || [];
     SHEET.classes = r.classes || [];
     SHEET.logs = r.logs || [];
+    SHEET.calendar = r.calendar || [];
     SHEET.loaded = true;
     (r.classes || []).forEach(c => {
       if (c.reading) setClsVal('reading', c.cls, c.reading);
