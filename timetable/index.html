@@ -1585,7 +1585,6 @@ async function renderTrLogin(root, msg){
       <input class="field-input tr-pin" id="trPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
       <button class="tr-btn" id="trLoginBtn" onclick="trLogin()">들어가기</button>
       <div class="tr-err" id="trErr">${esc(msg || '')}</div>
-      <button class="tr-tiny" onclick="showHw()">학생 숙제 화면 보기</button>
     </div>
   `;
   const pin = document.getElementById('trPin');
@@ -1937,7 +1936,7 @@ function openNotice(cls, date){
   if (!rec) { showToast('안내문을 만들 기록이 없습니다'); return; }
   const txt = noticeText(rec);
   modal(`<h3 class="modal-title">📋 학부모 카톡 안내</h3>
-    <p class="modal-sub">${esc(rec.cls)} · ${esc(dateKo(rec.date))} 기록으로 만든 안내문입니다. 복사해서 카톡망에 붙여넣으세요.</p>
+    <p class="modal-sub">${esc(rec.cls)} · ${esc(dateKo(rec.date))} 기록으로 만든 안내문입니다. 복사해서 카톡방에 붙여넣으세요.</p>
     <textarea class="field-textarea" id="noticeBox" readonly style="min-height:230px;font-size:12.5px;user-select:text">${esc(txt)}</textarea>
     <div class="modal-actions">
       <button class="btn-ghost" onclick="copyNotice()">복사</button>
@@ -1982,8 +1981,9 @@ function calRowsHTML(){
 function renderCalAdmin(){
   const el = document.getElementById('calCard');
   if (!el) return;
-  if (!el.dataset.built) {
+  if (!el.dataset.built || el.__calSrc !== SHEET.calendar) {
     CAL_ROWS = (SHEET.calendar || []).map(c => ({ date: c.date, title: c.title, memo: c.memo || '' }));
+    el.__calSrc = SHEET.calendar;
     el.dataset.built = '1';
   }
   el.innerHTML = calAdminHTML();
