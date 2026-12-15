@@ -390,6 +390,180 @@ mark { background: var(--warn-bg); color: inherit; border-radius: 3px; padding: 
 .lock-card button[type=submit]:disabled { opacity: .55; cursor: default; }
 .lock-err { min-height: 18px; font-size: 12.5px; font-weight: 700; color: var(--danger); margin: 10px 0 0; }
 .lock-foot { font-size: 11.5px; color: var(--muted); margin: 16px 0 0; line-height: 1.5; }
+/* ══════════ 모드 화면 (숙제 / Teacher Room) ══════════ */
+body.mode-page { padding-bottom: 40px; background: #F7F5EF; }
+@media (prefers-color-scheme: dark) { body.mode-page { background: #121714; } }
+.mode-wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 56px; }
+.mode-loading { text-align: center; color: var(--muted); font-size: 13.5px; padding: 40px 0; }
+.mode-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 14px;
+}
+.mode-home {
+  font-size: 12px; font-weight: 700; color: var(--accent-2); text-decoration: none;
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 11px;
+}
+.mode-me { font-size: 12px; font-weight: 800; color: var(--accent); }
+.mode-logout {
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+
+/* 숙제 화면 */
+.hw-head { text-align: center; padding: 6px 0 14px; }
+.hw-brand { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: .04em; }
+.hw-cls {
+  font-family: "Do Hyeon", Pretendard, sans-serif; font-weight: 400;
+  font-size: 30px; margin: 6px 0 8px; line-height: 1.15;
+}
+.hw-meta { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.hw-chip {
+  font-size: 11.5px; font-weight: 700; color: var(--muted);
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px;
+}
+.hw-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 16px 18px 14px; box-shadow: 0 8px 22px rgba(20,30,50,.06); margin-bottom: 14px;
+}
+.hw-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.hw-card-label {
+  font-size: 12px; font-weight: 800; color: var(--accent);
+  background: var(--accent-soft); border-radius: 999px; padding: 3px 10px;
+}
+.hw-card-date { font-size: 12px; font-weight: 700; color: var(--muted); }
+.hw-body { font-size: 17px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+.hw-card-foot { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+.hw-none { font-size: 14px; color: var(--muted); }
+.hw-err { color: var(--danger); font-size: 13px; margin-top: 8px; }
+.hw-sub { font-size: 13px; font-weight: 800; color: var(--muted); margin: 18px 0 8px; }
+.hw-hist { list-style: none; margin: 0; padding: 0; }
+.hw-hist li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+  padding: 11px 14px; margin-bottom: 8px;
+}
+.hw-hist-date { font-size: 11.5px; font-weight: 800; color: var(--accent-2); margin-bottom: 3px; }
+.hw-hist-body { font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+.hw-actions { margin: 16px 0 10px; text-align: center; }
+.hw-refresh {
+  border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  border-radius: 12px; padding: 11px 20px; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+@media (prefers-color-scheme: dark) { .hw-refresh { color: #0E1F16; } }
+.hw-foot { font-size: 11px; color: var(--muted); text-align: center; line-height: 1.6; margin-top: 14px; }
+
+/* Teacher Room */
+.tr-login {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 26px 22px; box-shadow: 0 10px 30px rgba(20,30,50,.08);
+}
+.tr-logo { font-size: 30px; text-align: center; }
+.tr-title { font-family: "Do Hyeon", Pretendard, sans-serif; font-weight: 400; font-size: 23px; margin: 6px 0 4px; text-align: center; }
+.tr-count { font-family: Pretendard, sans-serif; font-size: 14px; font-weight: 800; color: var(--accent); }
+.tr-sub { font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.55; margin: 0 0 16px; }
+.tr-head { text-align: left; margin-bottom: 12px; }
+.tr-head .tr-title, .tr-head .tr-sub { text-align: left; }
+.tr-pin { letter-spacing: .3em; text-align: center; font-size: 18px; font-weight: 700; }
+.tr-btn {
+  width: 100%; margin-top: 14px; border: none; background: var(--accent); color: #fff;
+  font-size: 15px; font-weight: 800; padding: 13px; border-radius: 12px; cursor: pointer;
+}
+@media (prefers-color-scheme: dark) { .tr-btn { color: #0E1F16; } }
+.tr-btn:disabled { opacity: .6; }
+.tr-err { min-height: 16px; font-size: 12.5px; font-weight: 700; color: var(--danger); text-align: center; margin-top: 8px; }
+.tr-tiny {
+  display: block; margin: 6px auto 0; background: none; border: none;
+  color: var(--muted); font-size: 11.5px; text-decoration: underline; cursor: pointer;
+}
+.tr-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px; margin-bottom: 12px;
+}
+.tr-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.tr-cls { font-size: 16px; font-weight: 800; }
+.tr-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.tr-copy {
+  flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface-2); color: var(--accent-2);
+  border-radius: 9px; padding: 6px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.tr-hint { font-size: 11px; color: var(--muted); font-weight: 500; }
+.tr-save {
+  width: 100%; margin-top: 12px; border: none; background: var(--accent-2); color: #fff;
+  font-size: 14.5px; font-weight: 800; padding: 12px; border-radius: 11px; cursor: pointer;
+}
+.tr-save:disabled { opacity: .6; }
+.tr-recent { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 9px; }
+.tr-recent-title { font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+.tr-recent-row {
+  display: block; width: 100%; text-align: left; background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 9px; padding: 7px 9px; margin-bottom: 5px; font-size: 11.5px; color: var(--ink); cursor: pointer;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.tr-foot { font-size: 11px; color: var(--muted); text-align: center; margin-top: 14px; }
+
+/* 관리자 — 시트 기록 카드 */
+.sheet-log-row { border-top: 1px dashed var(--line); padding: 8px 0 6px; font-size: 12.5px; }
+.sheet-log-row:first-of-type { border-top: none; }
+.sheet-log-top { display: flex; align-items: baseline; gap: 8px; justify-content: space-between; }
+.sheet-log-hw, .sheet-log-ab { margin-top: 4px; line-height: 1.5; white-space: pre-wrap; }
+.sheet-log-rep { margin-top: 4px; color: var(--muted); font-size: 11.5px; line-height: 1.5; white-space: pre-wrap; }
+
+/* 모달 */
+.modal-wrap {
+  position: fixed; inset: 0; background: rgba(10,16,14,.45); z-index: 200;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 18px; width: 100%; max-width: 520px; max-height: 86vh; overflow: auto;
+}
+.modal-title { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
+.modal-sub { font-size: 12px; color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.lm-list { max-height: 46vh; overflow: auto; }
+.lm-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 0; border-top: 1px dashed var(--line); font-size: 13px;
+}
+.lm-row:first-child { border-top: none; }
+.lm-name { font-weight: 700; }
+.lm-btn {
+  border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+  border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.pin-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--line); }
+.pin-row:first-child { border-top: none; }
+.pin-name { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; }
+.pin-input { width: 82px; flex: 0 0 82px; text-align: center; letter-spacing: .2em; font-weight: 700; }
+
+/* 새 교재 · 학사일정 */
+.badge.b-new { background: #FFF1D6; color: #B45309; border: 1px solid #F3D19E; }
+@media (prefers-color-scheme: dark) { .badge.b-new { background: #3B2910; color: #FBBF24; border-color: #5A3E12; } }
+.sheet-log-nb { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--warn); }
+.tr-newbook { margin-top: 10px; padding: 9px 11px; border: 1px dashed var(--line); border-radius: 11px; background: var(--surface-2); }
+.tr-check { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.tr-check input { width: 17px; height: 17px; accent-color: var(--accent); }
+.cal-row {
+  display: grid; grid-template-columns: 132px 1fr 1fr auto; gap: 6px;
+  align-items: center; padding: 7px 0; border-top: 1px dashed var(--line);
+}
+@media (max-width: 720px) { .cal-row { grid-template-columns: 1fr 1fr; } }
+.hw-cal {
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent-2);
+  border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+}
+.hw-cal-title { font-size: 12.5px; font-weight: 800; color: var(--accent-2); margin-bottom: 7px; }
+.hw-cal-row { padding: 5px 0; border-top: 1px dashed var(--line); }
+.hw-cal-row:first-of-type { border-top: none; }
+.hw-cal-date { font-size: 11.5px; font-weight: 800; color: var(--muted); margin-right: 6px; }
+.hw-cal-title2 { font-size: 13.5px; font-weight: 700; }
+.hw-cal-memo { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.5; white-space: pre-wrap; }
+
+
+.lock-tr {
+  display: block; margin-top: 10px; padding: 11px; border-radius: 11px;
+  border: 1px solid var(--accent-2); background: transparent; color: var(--accent-2);
+  font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center;
+}
 </style>
 </head>
 <body>
@@ -403,10 +577,14 @@ mark { background: var(--warn-bg); color: inherit; border-radius: 3px; padding: 
     <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password"
            placeholder="••••" maxlength="12" autofocus>
     <button type="submit" id="unlockBtn">열기</button>
+    <a class="lock-tr" href="?mode=teacher">👩‍🏫 Teacher Room (강사용)</a>
     <p class="lock-err" id="lockErr"></p>
     <p class="lock-foot">학생 명단 · 수업시간 · 교재 정보는 암호화되어 저장되어 있습니다.<br>비밀번호를 모르면 열리지 않습니다.</p>
   </form>
 </div>
+
+<div id="hwRoot" class="mode-wrap" hidden></div>
+<div id="trRoot" class="mode-wrap" hidden></div>
 
 <div id="appShell" hidden>
 <header>
@@ -416,6 +594,7 @@ mark { background: var(--warn-bg); color: inherit; border-radius: 3px; padding: 
       <div class="sub">2027년 1월 · 반별 현황 · 교재 · 수업일지</div>
     </div>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+      <a class="nav-link" href="?mode=teacher">👩‍🏫 Teacher Room</a>
       <a class="nav-link" href="https://shaonenglish.github.io/sowill-payroll/">💵 강사 급여 정산</a>
       <button class="nav-link" type="button" id="lockBtn" style="cursor:pointer">🔒 잠금</button>
     </div>
@@ -585,7 +764,14 @@ function adminShellHTML(){
         <button type="button" class="btn-ghost" onclick="exportJSON()">⬇ JSON 백업</button>
         <button type="button" class="btn-ghost" onclick="document.getElementById('jsonFile').click()">⬆ JSON 불러오기</button>
       </div>
+      <div class="row">
+        <button type="button" class="btn-ghost solid" onclick="openLinksModal()">🔗 반별 숙제 링크 (단톡방 공지용)</button>
+        <button type="button" class="btn-ghost" onclick="openPinModal()">🔑 강사 PIN 설정</button>
+        <button type="button" class="btn-ghost" onclick="loadSheet()">🔄 시트 새로고침</button>
+      </div>
     </div>
+    <div id="sheetLogCard"></div>
+    <div id="calCard"></div>
     <div class="table-wrap">
       <table class="admin-table" id="adminTable">
         <thead>
@@ -633,6 +819,10 @@ function adminRowHTML(c){
           ${warnN ? `<span class="badge b-mid">조정 ${warnN}</span>` : ''}
           ${(c.info || '').indexOf('미정') >= 0 ? '<span class="badge b-high">교실 미정</span>' : ''}
         </div>
+        <button type="button" class="btn-ghost" style="margin-top:5px;padding:4px 8px;font-size:11px"
+                onclick="copyHw('${esc(c.name)}')">🔗 숙제 링크 복사</button>
+        <button type="button" class="btn-ghost" style="margin-top:5px;padding:4px 8px;font-size:11px"
+                onclick="openClassNotice('${esc(c.name)}')">📋 카톡 안내</button>
       </td>
       <td data-label="요일"><span class="day-badge ${c.dayGroup === 'TT' ? 'tt' : ''}">${dayLabel(c.day)}</span></td>
       <td data-label="수업시간·교실">
@@ -667,6 +857,7 @@ function onBookInput(kind, el){
   if (!name) return;
   setClsVal(kind, name, el.value);
   updateBookStat();
+  pushBooks(name);
 }
 
 function renderAdminRows(){
@@ -682,6 +873,7 @@ function renderAdminRows(){
     fc.textContent = (rows.length === total) ? `전체 ${total}개 반` : `${rows.length} / ${total}개 반`;
   }
   buildPrintArea();
+  renderSheetLog();
 }
 
 function renderAdmin(){
@@ -1186,10 +1378,750 @@ document.getElementById('jsonFile').addEventListener('change', e => {
   e.target.value = '';
 });
 
+/* ══════════ 실시간 연동 (구글 시트 + Apps Script) ══════════ */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwrMgJnDOyT6PNNjoNdshGFRAcvtDZyLyKD0OBL3__qRQQKjPESFkAsRrrjDneHzsD7yQ/exec';
+let ADMIN_PIN_JS = '';
+let SHEET = { teachers: [], classes: [], logs: [], loaded: false };
+let SHEET_LOADING = false;
+
+function pageBase(){ return location.origin + location.pathname; }
+function hwLink(cls){ return pageBase() + '?hw=' + encodeURIComponent(cls); }
+function teacherRoomLink(){ return pageBase() + '?mode=teacher'; }
+
+async function api(payload){
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload),
+    redirect: 'follow'
+  });
+  const txt = await res.text();
+  try { return JSON.parse(txt); } catch(e){ throw new Error('응답을 읽을 수 없습니다'); }
+}
+
+function copyText(txt){
+  const fallback = () => new Promise(resolve => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove(); resolve(true);
+    } catch(e){ resolve(false); }
+  });
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(txt).then(() => true).catch(fallback);
+  }
+  return fallback();
+}
+
+function modeShell(){
+  const ls = document.getElementById('lockScreen'); if (ls) ls.style.display = 'none';
+  const sh = document.getElementById('appShell'); if (sh) sh.hidden = true;
+  const bb = document.querySelector('.bottom-bar'); if (bb) bb.style.display = 'none';
+  const pa = document.getElementById('printArea'); if (pa) pa.innerHTML = '';
+  document.body.classList.add('mode-page');
+}
+
+function modeBox(id){
+  let el = document.getElementById(id);
+  if (!el) {
+    el = document.createElement('div');
+    el.id = id;
+    el.className = 'mode-wrap';
+    document.body.appendChild(el);
+  }
+  el.hidden = false;
+  return el;
+}
+
+function dateKo(d){
+  if (!d) return '';
+  const p = String(d).split('-');
+  if (p.length !== 3) return d;
+  return p[0] + '.' + p[1] + '.' + p[2];
+}
+
+function topActions(extra){
+  return `<div class="mode-top">
+    <a class="mode-home" href="${pageBase()}">🏫 학원 홈</a>
+    ${extra || ''}
+  </div>`;
+}
+
+/* ─────────────── 1) 학생 숙제 화면 (?hw=반명) ─────────────── */
+async function showHw(cls){
+  modeShell();
+  const root = modeBox('hwRoot');
+  root.innerHTML = `<div class="mode-loading">숙제를 불러오는 중…</div>`;
+  let data = null, err = '';
+  try {
+    data = await api({ action: 'hw', cls: cls });
+    if (!data.ok) err = data.error || '숙제를 불러오지 못했습니다';
+  } catch(e) { err = '인터넷 연결을 확인해 주세요 (' + e.message + ')'; }
+
+  if (err || !data || !data.ok) {
+    root.innerHTML = `
+      ${topActions('')}
+      <div class="hw-head">
+        <div class="hw-brand">쏘윌아이영어학원</div>
+        <h1 class="hw-cls">${esc(cls || '')}</h1>
+        <div class="hw-err">${esc(err || '숙제를 불러오지 못했습니다')}</div>
+      </div>
+      <button class="hw-refresh" onclick="showHw('${esc(cls)}')">🔄 다시 불러오기</button>
+    `;
+    return;
+  }
+
+  const info = data.classInfo || {};
+  const latest = data.latest;
+  const hist = (data.history || []).slice(1);
+  const teacherTxt = (info.teachers || []).join(' · ');
+
+  root.innerHTML = `
+    ${topActions('')}
+    <div class="hw-head">
+      <div class="hw-brand">쏘윌아이영어학원</div>
+      <h1 class="hw-cls">${esc(info.name || cls)}</h1>
+      <div class="hw-meta">
+        ${info.day ? `<span class="hw-chip">${esc(info.day)}</span>` : ''}
+        ${info.time ? `<span class="hw-chip">${esc(info.time)}</span>` : ''}
+        ${teacherTxt ? `<span class="hw-chip">담당 ${esc(teacherTxt)}</span>` : ''}
+      </div>
+    </div>
+
+    ${calBlockHTML(data.calendar, data.today)}
+
+    ${latest ? `
+      <div class="hw-card">
+        <div class="hw-card-top">
+          <span class="hw-card-label">숙제</span>
+          <span class="hw-card-date">${esc(dateKo(latest.date))} 수업</span>
+        </div>
+        <div class="hw-body">${esc(latest.homework)}</div>
+        <div class="hw-card-foot">담당 ${esc(latest.teacher || teacherTxt || '')}</div>
+      </div>
+    ` : `
+      <div class="hw-card hw-empty">
+        <div class="hw-card-label">숙제</div>
+        <div class="hw-body hw-none">아직 등록된 숙제가 없습니다.<br>수업 후 선생님이 올려 주시면 여기에 바로 보입니다.</div>
+      </div>
+    `}
+
+    ${hist.length ? `
+      <h2 class="hw-sub">지난 숙제</h2>
+      <ul class="hw-hist">
+        ${hist.map(h => `
+          <li>
+            <div class="hw-hist-date">${esc(dateKo(h.date))}</div>
+            <div class="hw-hist-body">${esc(h.homework)}</div>
+          </li>
+        `).join('')}
+      </ul>
+    ` : ''}
+
+    <div class="hw-actions">
+      <button class="hw-refresh" onclick="showHw('${esc(info.name || cls)}')">🔄 새로고침</button>
+    </div>
+    <div class="hw-foot">
+      이 페이지는 숙제만 보여 줍니다. 출석·리포트·다른 반 정보는 보이지 않습니다.<br>
+      마지막 확인 ${esc(data.updatedAt || '')}
+    </div>
+  `;
+  window.scrollTo({ top: 0 });
+}
+
+/* ─────────────── 2) Teacher Room (?mode=teacher) ─────────────── */
+let TR = { teacher: '', pin: '', classes: [], state: [], open: -1 };
+
+function trSession(){
+  try {
+    const raw = sessionStorage.getItem('sowill_tr');
+    if (raw) { const o = JSON.parse(raw); if (o && o.teacher && o.pin) return o; }
+  } catch(e){}
+  return null;
+}
+function trSaveSession(teacher, pin){
+  try { sessionStorage.setItem('sowill_tr', JSON.stringify({ teacher, pin })); } catch(e){}
+}
+function trClear(){
+  try { sessionStorage.removeItem('sowill_tr'); } catch(e){}
+  TR = { teacher: '', pin: '', classes: [], state: [], open: -1 };
+}
+
+async function showTeacherRoom(){
+  modeShell();
+  const root = modeBox('trRoot');
+  const sess = trSession();
+  if (sess) {
+    TR.teacher = sess.teacher; TR.pin = sess.pin;
+    await trLoad();
+    return;
+  }
+  await renderTrLogin(root);
+}
+
+async function renderTrLogin(root, msg){
+  root.innerHTML = `<div class="mode-loading">불러오는 중…</div>`;
+  let teachers = [];
+  try {
+    const r = await api({ action: 'teachers' });
+    if (r.ok) teachers = r.teachers || [];
+  } catch(e){}
+
+  root.innerHTML = `
+    ${topActions('')}
+    <div class="tr-login">
+      <div class="tr-logo">👩‍🏫</div>
+      <h1 class="tr-title">Teacher Room</h1>
+      <p class="tr-sub">선생님 이름과 핸드폰 뒷 4자리를 입력하면<br>내가 맡은 반만 열립니다.</p>
+      <label class="field-label">선생님 이름</label>
+      <select class="field-select" id="trTeacher">
+        ${teachers.length
+          ? teachers.map(t => `<option value="${esc(t.name)}">${esc(t.name)}</option>`).join('')
+          : '<option value="">강사 목록을 불러오지 못했습니다</option>'}
+      </select>
+      <label class="field-label">핸드폰 뒷 4자리</label>
+      <input class="field-input tr-pin" id="trPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+      <button class="tr-btn" id="trLoginBtn" onclick="trLogin()">들어가기</button>
+      <div class="tr-err" id="trErr">${esc(msg || '')}</div>
+      <button class="tr-tiny" onclick="showHw()">학생 숙제 화면 보기</button>
+    </div>
+  `;
+  const pin = document.getElementById('trPin');
+  if (pin) pin.addEventListener('keydown', e => { if (e.key === 'Enter') trLogin(); });
+}
+
+async function trLogin(){
+  const sel = document.getElementById('trTeacher');
+  const pinEl = document.getElementById('trPin');
+  const errEl = document.getElementById('trErr');
+  const btn = document.getElementById('trLoginBtn');
+  const teacher = sel ? sel.value.trim() : '';
+  const pin = pinEl ? pinEl.value.trim() : '';
+  if (!teacher) { if (errEl) errEl.textContent = '선생님 이름을 골라 주세요'; return; }
+  if (!/^\d{4}$/.test(pin)) { if (errEl) errEl.textContent = '핸드폰 뒷 4자리를 입력해 주세요'; return; }
+  if (btn) { btn.disabled = true; btn.textContent = '확인 중…'; }
+  try {
+    const r = await api({ action: 'teacher_login', teacher, pin });
+    if (!r.ok) {
+      if (errEl) errEl.textContent = r.error || 'PIN이 맞지 않습니다';
+      if (btn) { btn.disabled = false; btn.textContent = '들어가기'; }
+      return;
+    }
+    TR.teacher = r.teacher || teacher;
+    TR.pin = pin;
+    trSaveSession(TR.teacher, TR.pin);
+    await trLoad(r);
+  } catch(e) {
+    if (errEl) errEl.textContent = '연결 실패: ' + e.message;
+    if (btn) { btn.disabled = false; btn.textContent = '들어가기'; }
+  }
+}
+
+async function trLoad(pre){
+  const root = modeBox('trRoot');
+  let r = pre;
+  if (!r) {
+    root.innerHTML = `<div class="mode-loading">내 반을 불러오는 중…</div>`;
+    try {
+      r = await api({ action: 'teacher_login', teacher: TR.teacher, pin: TR.pin });
+    } catch(e) {
+      root.innerHTML = `${topActions('')}<div class="tr-login"><h1 class="tr-title">연결 실패</h1><p class="tr-sub">${esc(e.message)}</p><button class="tr-btn" onclick="showTeacherRoom()">다시 시도</button></div>`;
+      return;
+    }
+    if (!r.ok) {
+      trClear();
+      await renderTrLogin(root, r.error || '다시 로그인해 주세요');
+      return;
+    }
+  }
+  TR.classes = r.classes || [];
+  TR.state = TR.classes.map(c => {
+    const today = todayStr();
+    const rec = (c.recent || []).find(x => x.date === today) || null;
+    return {
+      date: rec ? rec.date : today,
+      hw: rec ? (rec.hw || '') : '',
+      report: rec ? (rec.report || '') : '',
+      absent: rec && rec.absent ? String(rec.absent).split(',').map(s => s.trim()).filter(Boolean) : [],
+      reading: c.reading || '',
+      grammar: c.grammar || '',
+      newBook: rec ? !!rec.newBook : false,
+      newBookText: rec ? (rec.newBookText || '') : ''
+    };
+  });
+  trRender();
+}
+
+function trRender(){
+  const root = modeBox('trRoot');
+  const warn = (TR.state || []).length ? '' : '';
+  root.innerHTML = `
+    ${topActions(`<span class="mode-me">👩‍🏫 ${esc(TR.teacher)}</span>
+      <button class="mode-logout" onclick="trLogout()">나가기</button>`)}
+    <div class="tr-head">
+      <h1 class="tr-title">내 반 <span class="tr-count">${TR.classes.length}</span></h1>
+      <p class="tr-sub">수업이 끝나면 숙제·리포트를 적고 <b>저장</b>을 누르세요.<br>저장하면 학부모·학생 숙제 링크에 바로 올라갑니다.</p>
+    </div>
+    ${TR.classes.map((c, i) => trClassCard(c, i)).join('')}
+    <div class="tr-foot">저장이 안 되면 대표님께 알려 주세요. 입력한 내용은 잠시 남아 있습니다.</div>
+  `;
+}
+
+function trClassCard(c, i){
+  const st = TR.state[i] || { date: todayStr(), hw: '', report: '', absent: [], reading: '', grammar: '' };
+  const roster = c.roster || [];
+  const meta = [c.day, c.time, c.room].filter(Boolean).join(' · ');
+  const recent = (c.recent || []).slice(0, 4);
+  return `
+    <div class="tr-card">
+      <div class="tr-card-head">
+        <div>
+          <div class="tr-cls">${esc(c.name)}</div>
+          <div class="tr-meta">${esc(meta)}</div>
+        </div>
+        <button class="tr-copy" onclick="copyHw('${esc(c.name)}')">🔗 숙제 링크</button>
+      </div>
+
+      <label class="field-label">수업 날짜</label>
+      <input class="field-input" type="date" value="${esc(st.date)}" onchange="trSetDate(${i}, this.value)">
+
+      <div class="two-col">
+        <div>
+          <label class="field-label">리딩 교재</label>
+          <input class="field-input" value="${esc(st.reading)}" placeholder="예: Bricks Reading 2"
+                 oninput="TR.state[${i}].reading=this.value">
+        </div>
+        <div>
+          <label class="field-label">문법 교재</label>
+          <input class="field-input" value="${esc(st.grammar)}" placeholder="예: Grammar Time 1"
+                 oninput="TR.state[${i}].grammar=this.value">
+        </div>
+      </div>
+
+      <div class="tr-newbook">
+        <label class="tr-check">
+          <input type="checkbox" ${st.newBook ? 'checked' : ''} onchange="TR.state[${i}].newBook=this.checked; trRender()">
+          🆕 새 교재 나감
+        </label>
+        ${st.newBook ? `<input class="field-input" style="margin-top:6px" value="${esc(st.newBookText)}"
+               placeholder="새 교재명 (예: Bricks Reading 3)" oninput="TR.state[${i}].newBookText=this.value">` : ''}
+      </div>
+
+      <label class="field-label">결석생 <span class="tr-hint">이름을 누르면 결석 표시</span></label>
+      <div class="abs-chips">
+        ${roster.map(n => {
+          const on = st.absent.indexOf(n) >= 0;
+          return `<button type="button" class="abs-chip ${on ? 'absent' : ''}" onclick="trToggleAbsent(${i}, '${esc(n)}')">${on ? '✕ ' : ''}${esc(n)}</button>`;
+        }).join('') || '<span class="tr-hint">명단이 없습니다</span>'}
+      </div>
+      <div class="add-abs-row">
+        <input class="field-input" id="trAbs${i}" placeholder="명단에 없는 결석생 이름">
+        <button type="button" class="btn-sm" onclick="trAddAbsent(${i})">추가</button>
+      </div>
+
+      <label class="field-label">숙제 (학생 숙제 링크에 그대로 보입니다)</label>
+      <textarea class="field-textarea" id="trHw${i}" placeholder="예: Reading 2 p.14-17 풀기 / 단어 20개 3번 쓰기 / 음원 3회 듣기"
+        oninput="TR.state[${i}].hw=this.value">${esc(st.hw)}</textarea>
+
+      <label class="field-label">Class Report (선생님·대표님만 봅니다)</label>
+      <textarea class="field-textarea" id="trRep${i}" style="min-height:88px" placeholder="오늘 진도, 학생별 태도, 보강 필요 사항"
+        oninput="TR.state[${i}].report=this.value">${esc(st.report)}</textarea>
+
+      <button class="tr-save" id="trSave${i}" onclick="trSave(${i})">저장하기</button>
+
+      ${recent.length ? `
+        <div class="tr-recent">
+          <div class="tr-recent-title">최근 기록</div>
+          ${recent.map(x => `<button type="button" class="tr-recent-row" onclick="trSetDate(${i}, '${esc(x.date)}')">
+            <b>${esc(dateKo(x.date))}</b> ${esc(String(x.hw || '(숙제 없음)').slice(0, 40))}
+          </button>`).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function trSetDate(i, date){
+  const c = TR.classes[i];
+  const st = TR.state[i];
+  st.date = date;
+  const rec = (c.recent || []).find(x => x.date === date);
+  if (rec) {
+    st.hw = rec.hw || '';
+    st.report = rec.report || '';
+    st.absent = rec.absent ? String(rec.absent).split(',').map(s => s.trim()).filter(Boolean) : [];
+    st.newBook = !!rec.newBook;
+    st.newBookText = rec.newBookText || '';
+  } else {
+    st.hw = ''; st.report = ''; st.absent = []; st.newBook = false; st.newBookText = '';
+  }
+  trRender();
+}
+
+function trToggleAbsent(i, name){
+  const st = TR.state[i];
+  const k = st.absent.indexOf(name);
+  if (k >= 0) st.absent.splice(k, 1); else st.absent.push(name);
+  trRender();
+}
+
+function trAddAbsent(i){
+  const el = document.getElementById('trAbs' + i);
+  if (!el) return;
+  const name = el.value.trim();
+  if (!name) return;
+  if (TR.state[i].absent.indexOf(name) < 0) TR.state[i].absent.push(name);
+  el.value = '';
+  trRender();
+}
+
+async function trSave(i){
+  const c = TR.classes[i];
+  const st = TR.state[i];
+  const btn = document.getElementById('trSave' + i);
+  if (btn) { btn.disabled = true; btn.textContent = '저장 중…'; }
+  try {
+    const r = await api({
+      action: 'save_log', teacher: TR.teacher, pin: TR.pin,
+      cls: c.name, date: st.date,
+      homework: st.hw, report: st.report, absent: st.absent,
+      reading: st.reading, grammar: st.grammar,
+      newBook: !!st.newBook, newBookText: st.newBookText || ''
+    });
+    if (!r.ok) {
+      showToast('저장 실패: ' + (r.error || '다시 시도해 주세요'));
+      if (btn) { btn.disabled = false; btn.textContent = '저장하기'; }
+      return;
+    }
+    showToast(st.hw ? '저장 완료 · 학생 숙제 링크에 바로 반영됩니다' : '저장 완료');
+    // 최근 기록 갱신
+    const rec = { date: st.date, hw: st.hw, report: st.report, absent: st.absent.join(', '),
+                  newBook: !!st.newBook, newBookText: st.newBookText || '' };
+    c.recent = [rec].concat((c.recent || []).filter(x => x.date !== st.date));
+    c.reading = st.reading; c.grammar = st.grammar;
+    if (btn) { btn.disabled = false; btn.textContent = '저장하기'; }
+    trRender();
+  } catch(e) {
+    showToast('저장 실패: ' + e.message);
+    if (btn) { btn.disabled = false; btn.textContent = '저장하기'; }
+  }
+}
+
+function trLogout(){
+  trClear();
+  const root = modeBox('trRoot');
+  renderTrLogin(root);
+}
+
+function openClassNotice(cls){
+  const rec = (SHEET.logs || []).find(x => x.cls === cls);
+  if (!rec) { showToast('참고: ' + cls + ' 기록이 아직 없습니다'); return; }
+  openNotice(cls, rec.date);
+}
+
+function copyHw(cls){
+  copyText(hwLink(cls)).then(ok => showToast(ok ? '숙제 링크를 복사했습니다 · ' + cls : '복사가 안 되면 주소창의 주소를 길게 눌러 복사해 주세요'));
+}
+
+/* ─────────────── 3) 관리자 — 시트 동기화·링크·PIN ─────────────── */
+async function adminPin(){
+  if (ADMIN_PIN_JS) return ADMIN_PIN_JS;
+  const v = (window.prompt('관리자 PIN (숫자 4자리)') || '').trim();
+  if (!v) return '';
+  ADMIN_PIN_JS = v;
+  return v;
+}
+
+async function loadSheet(silent){
+  if (SHEET_LOADING) return;
+  const pin = await adminPin();
+  if (!pin) return;
+  SHEET_LOADING = true;
+  try {
+    const r = await api({ action: 'admin_data', adminPin: pin });
+    if (!r.ok) {
+      if (!silent) showToast('시트 불러오기 실패: ' + (r.error || ''));
+      if (String(r.error || '').indexOf('PIN') >= 0) ADMIN_PIN_JS = '';
+      SHEET_LOADING = false;
+      return;
+    }
+    SHEET.teachers = r.teachers || [];
+    SHEET.classes = r.classes || [];
+    SHEET.logs = r.logs || [];
+    SHEET.loaded = true;
+    (r.classes || []).forEach(c => {
+      if (c.reading) setClsVal('reading', c.cls, c.reading);
+      if (c.grammar) setClsVal('grammar', c.cls, c.grammar);
+    });
+    if (document.getElementById('adminBody')) renderAdminRows();
+    renderSheetLog();
+    if (!silent) showToast('시트에서 최신 교재·숙제를 불러왔습니다');
+  } catch(e) {
+    if (!silent) showToast('시트 연결 실패: ' + e.message);
+  }
+  SHEET_LOADING = false;
+}
+
+const bookTimers = {};
+function pushBooks(cls){
+  clearTimeout(bookTimers[cls]);
+  bookTimers[cls] = setTimeout(async () => {
+    const b = clsBooks(cls);
+    const pin = ADMIN_PIN_JS;
+    if (!pin) return;
+    try {
+      await api({ action: 'save_log', adminPin: pin, cls, date: todayStr(),
+        homework: '', report: '', absent: '', reading: b.reading, grammar: b.grammar });
+    } catch(e){}
+  }, 1200);
+}
+
+function renderSheetLog(){
+  const el = document.getElementById('sheetLogCard');
+  if (!el) return;
+  if (!SHEET.loaded) { el.innerHTML = ''; return; }
+  const logs = (SHEET.logs || []).slice(0, 8);
+  el.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <strong>📝 강사들이 올린 최근 기록</strong>
+        <button class="btn-ghost" style="padding:5px 9px;font-size:11.5px" onclick="loadSheet()">🔄 새로고침</button>
+      </div>
+      ${logs.length ? logs.map(l => `
+        <div class="sheet-log-row">
+          <div class="sheet-log-top">
+            <span><b>${esc(l.cls)}</b>
+              ${l.newBook ? '<span class="badge b-new">🆕 새 교재 나감</span>' : ''}</span>
+            <span class="count-sub">${esc(dateKo(l.date))} · ${esc(l.teacher || '')}</span>
+          </div>
+          ${l.newBookText ? `<div class="sheet-log-nb">📚 ${esc(l.newBookText)}</div>` : ''}
+          ${l.homework ? `<div class="sheet-log-hw"><span class="badge b-ok">숙제</span> ${esc(l.homework)}</div>` : ''}
+          ${l.absent ? `<div class="sheet-log-ab"><span class="badge b-high">결석</span> ${esc(l.absent)}</div>` : ''}
+          ${l.report ? `<div class="sheet-log-rep">${esc(l.report)}</div>` : ''}
+          <button class="btn-ghost" style="margin-top:6px;padding:5px 9px;font-size:11px"
+                  onclick="openNotice('${esc(l.cls).replace(/'/g, "\\'")}', '${esc(l.date)}')">📋 학부모 카톡 안내 복사</button>
+        </div>
+      `).join('') : '<div class="count-sub" style="margin-top:8px">아직 올라온 기록이 없습니다.</div>'}
+    </div>
+  `;
+  renderCalAdmin();
+}
+
+/* ── 학부모 카톡 안내문 ── */
+function weekKo(date){
+  if (!date) return '';
+  const d = new Date(date + 'T00:00:00+09:00');
+  if (isNaN(d.getTime())) return '';
+  return ['일','월','화','수','목','금','토'][d.getDay()];
+}
+function noticeText(l){
+  const out = [];
+  const w = weekKo(l.date);
+  const md = l.date ? l.date.slice(5).replace('-', '/') : '';
+  out.push('[쏘윌아이영어학원] ' + md + (w ? '(' + w + ')' : '') + ' ' + l.cls + ' 수업 안내');
+  out.push('');
+  out.push('안녕하세요 학부모님, 오늘 수업 안내드립니다.');
+  out.push('');
+  if (l.report) { out.push('▶ 오늘 수업'); out.push(l.report); out.push(''); }
+  if (l.absent) { out.push('▶ 결석'); out.push(l.absent + ' (보강 일정은 다음 수업 때 안내드립니다)'); out.push(''); }
+  if (l.newBook) { out.push('▶ 새 교재'); out.push((l.newBookText || '새 교재') + ' · 오늘부터 사용합니다'); out.push(''); }
+  if (l.homework) { out.push('▶ 숙제'); out.push(l.homework); out.push(''); }
+  out.push('궁금하신 점은 학원으로 연락 주세요. 감사합니다.');
+  return out.join('\n');
+}
+function openNotice(cls, date){
+  let rec = (SHEET.logs || []).find(x => x.cls === cls && x.date === date);
+  if (!rec) rec = (SHEET.logs || []).find(x => x.cls === cls);
+  if (!rec) { showToast('안내문을 만들 기록이 없습니다'); return; }
+  const txt = noticeText(rec);
+  modal(`<h3 class="modal-title">📋 학부모 카톡 안내</h3>
+    <p class="modal-sub">${esc(rec.cls)} · ${esc(dateKo(rec.date))} 기록으로 만든 안내문입니다. 복사해서 카톡망에 붙여넣으세요.</p>
+    <textarea class="field-textarea" id="noticeBox" readonly style="min-height:230px;font-size:12.5px;user-select:text">${esc(txt)}</textarea>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="copyNotice()">복사</button>
+      <button class="btn-ghost solid" onclick="closeModal()">닫기</button>
+    </div>`);
+}
+function copyNotice(){
+  const t = document.getElementById('noticeBox');
+  if (!t) return;
+  t.focus(); t.select();
+  copyText(t.value).then(ok => showToast(ok ? '카톡 안내문을 복사했습니다' : '아래 칸을 길게 눌러 전체 복사해 주세요'));
+}
+
+/* ── 학사일정 (관리자) ── */
+let CAL_ROWS = [];
+function calAdminHTML(){
+  return `
+    <div class="card" id="calCardInner">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <strong>📅 쏘윌 학사일정 관리</strong>
+        <span class="count-sub">숙제 링크 상단에 그대로 보입니다</span>
+      </div>
+      <div id="calRows">${calRowsHTML()}</div>
+      <div class="modal-actions" style="justify-content:flex-start;margin-top:10px">
+        <button class="btn-ghost" onclick="calAdd()">+ 일정 추가</button>
+        <button class="btn-ghost solid" onclick="saveCalendar()">학사일정 저장</button>
+      </div>
+    </div>
+  `;
+}
+function calRowsHTML(){
+  if (!CAL_ROWS.length) return '<div class="count-sub" style="margin-top:8px">등록된 일정이 없습니다. 아래 ‘+ 일정 추가’를 눌러 주세요.</div>';
+  return CAL_ROWS.map((r, i) => `
+    <div class="cal-row">
+      <input class="cell-input" type="date" value="${esc(r.date)}" onchange="CAL_ROWS[${i}].date=this.value">
+      <input class="cell-input" value="${esc(r.title)}" placeholder="일정명 (예: 크리스마스 파티)" oninput="CAL_ROWS[${i}].title=this.value">
+      <input class="cell-input" value="${esc(r.memo || '')}" placeholder="안내 내용" oninput="CAL_ROWS[${i}].memo=this.value">
+      <button class="btn-ghost" style="padding:5px 9px" onclick="calDel(${i})">삭제</button>
+    </div>
+  `).join('');
+}
+function renderCalAdmin(){
+  const el = document.getElementById('calCard');
+  if (!el) return;
+  if (!el.dataset.built) {
+    CAL_ROWS = (SHEET.calendar || []).map(c => ({ date: c.date, title: c.title, memo: c.memo || '' }));
+    el.dataset.built = '1';
+  }
+  el.innerHTML = calAdminHTML();
+}
+function calAdd(){
+  CAL_ROWS.push({ date: todayStr(), title: '', memo: '' });
+  document.getElementById('calRows').innerHTML = calRowsHTML();
+}
+function calDel(i){
+  CAL_ROWS.splice(i, 1);
+  document.getElementById('calRows').innerHTML = calRowsHTML();
+}
+async function saveCalendar(){
+  const pin = await adminPin();
+  if (!pin) return;
+  const items = CAL_ROWS.filter(r => r.date && r.title.trim());
+  try {
+    const r = await api({ action: 'save_calendar', adminPin: pin, items });
+    if (!r.ok) { showToast('학사일정 저장 실패: ' + (r.error || '')); return; }
+    SHEET.calendar = r.calendar || [];
+    CAL_ROWS = SHEET.calendar.map(c => ({ date: c.date, title: c.title, memo: c.memo || '' }));
+    document.getElementById('calRows').innerHTML = calRowsHTML();
+    showToast('학사일정 ' + (r.count || 0) + '건 저장 완료 · 숙제 링크에도 바로 보입니다');
+  } catch(e) { showToast('학사일정 저장 실패: ' + e.message); }
+}
+
+/* 숙제 화면 상단 학사일정 */
+function calBlockHTML(cal, today){
+  const list = (cal || []).slice();
+  if (!list.length) return '';
+  const upcoming = list.filter(c => !today || c.date >= today);
+  const show = (upcoming.length ? upcoming : list.slice(-2).reverse()).slice(0, 4);
+  if (!show.length) return '';
+  return `
+    <div class="hw-cal">
+      <div class="hw-cal-title">📅 쏘윌 학사일정</div>
+      ${show.map(c => `
+        <div class="hw-cal-row">
+          <span class="hw-cal-date">${esc(dateKo(c.date))}${weekKo(c.date) ? ' (' + weekKo(c.date) + ')' : ''}</span>
+          <span class="hw-cal-title2">${esc(c.title)}</span>
+          ${c.memo ? `<div class="hw-cal-memo">${esc(c.memo)}</div>` : ''}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function openLinksModal(){
+  const classes = (DATA && DATA.classes) || [];
+  const rows = classes.map(c => `
+    <div class="lm-row">
+      <div class="lm-name">${esc(c.name)}</div>
+      <button class="lm-btn" onclick="copyHw('${esc(c.name)}')">🔗 복사</button>
+    </div>
+  `).join('');
+  const all = classes.map(c => c.name + ' : ' + hwLink(c.name)).join('\n');
+  modal(`<h3 class="modal-title">반별 숙제 링크 (${classes.length}개)</h3>
+    <p class="modal-sub">단톡방에 붙여넣을 링크입니다. 누르면 숙제만 보이고 학생 이름·리포트는 보이지 않습니다.</p>
+    <div class="lm-list">${rows}</div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="copyAllLinks()">전체 복사</button>
+      <button class="btn-ghost solid" onclick="closeModal()">닫기</button>
+    </div>
+    <textarea id="allLinks" class="field-textarea" style="margin-top:10px;min-height:90px;font-size:11.5px" readonly>${esc(all)}</textarea>
+  `);
+}
+
+function copyAllLinks(){
+  const t = document.getElementById('allLinks');
+  if (!t) return;
+  copyText(t.value).then(ok => showToast(ok ? '전체 링크를 복사했습니다' : '복사가 안 되면 아래 칸을 길게 눌러 복사해 주세요'));
+}
+
+async function openPinModal(){
+  if (!SHEET.teachers.length) await loadSheet(true);
+  const list = SHEET.teachers || [];
+  modal(`<h3 class="modal-title">🔑 강사 PIN 설정</h3>
+    <p class="modal-sub">강사 핸드폰 뒷 4자리를 넣어 주세요. <b>0000</b>은 아직 안 바꾼 상태입니다.</p>
+    <div class="pin-list">
+      ${list.length ? list.map(t => `
+        <div class="pin-row">
+          <div class="pin-name">${esc(t.name)}
+            <span class="count-sub">${(t.classes || []).length}개 반</span>
+            ${(!t.pin || t.pin === '0000') ? '<span class="badge b-high">미설정</span>' : ''}
+          </div>
+          <input class="cell-input pin-input" data-name="${esc(t.name)}" value="${esc(t.pin || '0000')}"
+                 inputmode="numeric" maxlength="4">
+        </div>
+      `).join('') : '<div class="count-sub">강사 목록을 불러오지 못했습니다.</div>'}
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal()">취소</button>
+      <button class="btn-ghost solid" onclick="savePins()">저장</button>
+    </div>
+  `);
+}
+
+async function savePins(){
+  const pin = await adminPin();
+  if (!pin) return;
+  const items = [];
+  document.querySelectorAll('.pin-input').forEach(inp => {
+    const name = inp.dataset.name;
+    const val = (inp.value || '').trim();
+    if (/^\d{4}$/.test(val)) items.push({ name, pin: val });
+  });
+  if (!items.length) { showToast('4자리 숫자로 입력해 주세요'); return; }
+  try {
+    const r = await api({ action: 'save_teacher_pins', adminPin: pin, items });
+    if (!r.ok) { showToast('저장 실패: ' + (r.error || '')); return; }
+    showToast('강사 PIN ' + (r.changed || []).length + '명 저장 완료');
+    SHEET.teachers = SHEET.teachers.map(t => {
+      const hit = (r.changed || []).find(x => x.name === t.name);
+      return hit ? Object.assign({}, t, { pin: hit.pin }) : t;
+    });
+    closeModal();
+  } catch(e) { showToast('저장 실패: ' + e.message); }
+}
+
+function modal(html){
+  closeModal();
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-wrap';
+  wrap.id = 'sheetModal';
+  wrap.innerHTML = `<div class="modal-card">${html}</div>`;
+  wrap.addEventListener('click', e => { if (e.target === wrap) closeModal(); });
+  document.body.appendChild(wrap);
+}
+function closeModal(){
+  const m = document.getElementById('sheetModal');
+  if (m) m.remove();
+}
+
 /* ══════════ 부팅 (평문 / PIN 암호문) ══════════ */
 function startApp(){
   migrateBooks();
   render();
+  if (ADMIN_PIN_JS) loadSheet(true);
 }
 
 function b64ToBuf(b64){
@@ -1218,12 +2150,16 @@ async function unlockWithPin(pin){
   const key = await deriveKey(pin, PAYLOAD.enc.salt, PAYLOAD.enc.iter);
   const text = await decryptText(key, PAYLOAD.enc.iv, PAYLOAD.enc.ct);
   DATA = JSON.parse(text);
+  ADMIN_PIN_JS = pin;
   document.getElementById('lockScreen').style.display = 'none';
   document.getElementById('appShell').hidden = false;
   startApp();
 }
 
 (function boot(){
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('hw')) { showHw(qs.get('hw')); return; }
+  if (qs.get('mode') === 'teacher') { showTeacherRoom(); return; }
   if (PAYLOAD.mode === 'plain') {
     const lb = document.getElementById('lockBtn');
     if (lb) lb.style.display = 'none';
