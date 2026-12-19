@@ -564,6 +564,83 @@ body.mode-page { padding-bottom: 40px; background: #F7F5EF; }
   border: 1px solid var(--accent-2); background: transparent; color: var(--accent-2);
   font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center;
 }
+
+/* ══════════ 학생 관리 탭 ══════════ */
+.stu-search-wrap { position: relative; flex: 1 1 260px; width: auto; }
+.stu-suggest {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 60;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(20,30,50,.18); max-height: 360px; overflow: auto; padding: 6px;
+}
+.stu-sug-head { font-size: 11px; font-weight: 800; color: var(--muted); padding: 6px 8px 3px; }
+.stu-sug-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  border: none; background: transparent; color: var(--ink); text-align: left;
+  padding: 8px 9px; border-radius: 9px; font-size: 13px; cursor: pointer; font-family: inherit;
+}
+.stu-sug-item:hover, .stu-sug-item:focus { background: var(--accent-soft); }
+.stu-sug-main { font-weight: 800; }
+.stu-sug-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.stu-sug-tag {
+  flex: 0 0 auto; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); white-space: nowrap;
+}
+.stu-sug-tag.t-roster { background: rgba(27,54,93,.10); color: var(--accent-2); border-color: transparent; }
+.stu-sug-tag.t-card { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.stu-sug-tag.t-new { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+.stu-sug-empty { padding: 10px; font-size: 12.5px; color: var(--muted); }
+
+.stu-card { padding: 14px 15px; }
+.stu-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.stu-name { font-size: 21px; font-weight: 800; letter-spacing: -.02em; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.stu-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.stu-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.stu-actions .btn-ghost { padding: 7px 10px; font-size: 12px; }
+.stu-highlight { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 12px 0 4px; }
+@media (min-width: 760px) { .stu-highlight { grid-template-columns: 1.1fr 1fr 1fr; } }
+.stu-hl { background: var(--accent-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.stu-hl .k { font-size: 11px; font-weight: 800; color: var(--accent); }
+.stu-hl .v { font-size: 17px; font-weight: 800; margin-top: 2px; letter-spacing: -.01em; word-break: break-word; }
+.stu-hl .s { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; white-space: pre-line; word-break: break-word; }
+.stu-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+@media (min-width: 760px) { .stu-grid { grid-template-columns: 1fr 1fr; } }
+.stu-sec { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface-2); min-width: 0; }
+.stu-sec.wide { grid-column: 1 / -1; }
+.stu-sec h4 { margin: 0 0 6px; font-size: 12px; font-weight: 800; color: var(--accent-2); }
+.stu-kv { display: grid; grid-template-columns: 88px 1fr; gap: 4px 8px; font-size: 13px; padding: 4px 0; border-top: 1px dashed var(--line); }
+.stu-kv:first-of-type { border-top: none; }
+.stu-kv dt { color: var(--muted); font-weight: 700; font-size: 11.5px; padding-top: 1px; }
+.stu-kv dd { margin: 0; word-break: break-word; white-space: pre-line; }
+.stu-kv dd.empty { color: var(--muted); }
+.stu-list-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 760px) { .stu-list-grid { grid-template-columns: 1fr 1fr; } }
+.stu-mini {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; cursor: pointer; text-align: left; font-family: inherit; color: var(--ink); width: 100%;
+}
+.stu-mini:hover { border-color: var(--accent); }
+.stu-mini.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.stu-mini-name { font-weight: 800; font-size: 14px; }
+.stu-mini-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.stu-mini-right { text-align: right; flex: 0 0 auto; }
+.stu-mini-period { font-size: 12px; font-weight: 800; color: var(--accent); }
+.stu-empty { text-align: center; padding: 26px 14px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.stu-edit-grid { display: grid; grid-template-columns: 1fr; gap: 0 10px; }
+@media (min-width: 700px) { .stu-edit-grid { grid-template-columns: 1fr 1fr; } }
+.stu-edit-grid .full { grid-column: 1 / -1; }
+
+@media print {
+  .print-table tbody th {
+    background: #f3f3f3 !important; text-align: left; width: 16%; font-size: 8.5px;
+    border: 1px solid #999; padding: 3px 4px; vertical-align: top;
+  }
+  .print-sec { border: 1px solid #999; border-top: none; padding: 5px 7px; font-size: 9px; white-space: pre-line; line-height: 1.5; }
+  .print-table tbody tr:first-child th { border-top: 1px solid #999; }
+  .print-table tbody tr:first-child td { border-top: 1px solid #999; }
+  .print-sec b { display: block; font-size: 8.5px; margin-bottom: 2px; color: #333; }
+  .print-table td.stu-cell { white-space: pre-line; }
+}
 </style>
 </head>
 <body>
@@ -596,6 +673,7 @@ body.mode-page { padding-bottom: 40px; background: #F7F5EF; }
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
       <a class="nav-link" href="?mode=teacher">👩‍🏫 Teacher Room</a>
       <a class="nav-link" href="https://shaonenglish.github.io/sowill-payroll/">💵 강사 급여 정산</a>
+      <a class="nav-link" href="../admission/" target="_blank" rel="noopener">📝 웹 입학원서</a>
       <button class="nav-link" type="button" id="lockBtn" style="cursor:pointer">🔒 잠금</button>
     </div>
   </div>
@@ -607,6 +685,7 @@ body.mode-page { padding-bottom: 40px; background: #F7F5EF; }
     <button class="tab" data-tab="teachers">강사시간표</button>
     <button class="tab" data-tab="new70">신규 70분</button>
     <button class="tab" data-tab="decisions">결정·체크</button>
+    <button class="tab" data-tab="students">👩‍🎓 학생 관리</button>
   </div>
 </header>
 
@@ -920,6 +999,7 @@ function exportCSV(){
 
 /* ── 인쇄 / PDF ── */
 function buildPrintArea(){
+  if (curTab === 'students') { buildStudentListPrint(filteredStudents()); return; }
   const el = document.getElementById('printArea');
   if (!el || !DATA) return;
   const rows = filteredClasses();
@@ -964,7 +1044,7 @@ function printSummary(){
 }
 
 /* ── JSON 백업 / 복원 ── */
-const MY_PREFIXES = ['sowill_cls_', 'sowill_rep_', 'sowill_tt_'];
+const MY_PREFIXES = ['sowill_cls_', 'sowill_rep_', 'sowill_tt_', 'sowill_stu_'];
 function isMyKey(k){ return MY_PREFIXES.some(p => k.indexOf(p) === 0); }
 function collectState(){
   const data = {};
@@ -988,7 +1068,7 @@ function exportJSON(){
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
-  showToast('교재·일지·결석·메모를 JSON으로 저장했습니다');
+  showToast('교재·일지·결석·메모·학생 카드를 JSON으로 저장했습니다');
 }
 function importJSON(file){
   const reader = new FileReader();
@@ -1226,7 +1306,13 @@ function renderRosterList(){
             <div style="font-size:11.5px;color:var(--muted)">현재 ${esc(s.curGrade)} → 진급 ${esc(s.nextGrade)}학년 · 등원 ${esc(s.avail)} / 수업 ${esc(s.start)}</div>
             ${s.memo ? `<div style="font-size:11.5px;color:var(--warn)">${esc(s.memo)}</div>` : ''}
           </div>
-          <span class="badge ${ok ? 'b-ok' : 'b-mid'}">${esc(s.status || 'OK')}</span>
+          <span style="display:flex;gap:6px;align-items:center;flex:0 0 auto">
+            <span class="badge ${ok ? 'b-ok' : 'b-mid'}">${esc(s.status || 'OK')}</span>
+            <button type="button" class="btn-ghost" style="padding:4px 8px;font-size:11px"
+                    data-stu-name="${esc(s.name)}" data-stu-cls="${esc(r.name)}"
+                    data-stu-teacher="${esc((r.teachers || []).join(', '))}" data-stu-grade="${esc(s.curGrade || '')}"
+                    onclick="openStudentCardFromRoster(this)">👩‍🎓 학생카드</button>
+          </span>
         </div>
       `;
     });
@@ -1334,6 +1420,750 @@ function renderDecisions(){
   return html;
 }
 
+/* ══════════ 학생 관리 ══════════ */
+const STU_PREFIX = 'sowill_stu_';
+const STU_STATUSES = ['재원', '상담', '휴원', '퇴원'];
+const STU_STATUS_CLASS = { '재원': 'b-ok', '상담': 'b-info', '휴원': 'b-mid', '퇴원': 'b-high' };
+const STU_GRADE_OPTS = ['유치', '초1', '초2', '초3', '초4', '초5', '초6', '중1', '중2', '중3', '고1', '고2', '고3'];
+const STU_LEVEL_OPTS = ['처음(입문)', '파닉스', '기초 리딩', '리딩', '문법', '스피킹', '중등 준비', '중등', '고등'];
+const STU_SHUTTLE_OPTS = ['미정', '이용', '미이용'];
+let stuQuery = '';
+let stuFilter = 'all';
+let stuSelectedId = '';
+let stuEditing = false;
+let stuDraft = null;
+let stuSugItems = [];
+
+function newStudentId(){ return 'stu_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function blankStudent(){
+  return {
+    id: newStudentId(), name: '', eng: '', school: '', grade: '', birth: '', phone: '',
+    parentName: '', parentPhone: '', shuttle: '미정', status: '재원',
+    startDate: '', leaveDate: '', testDate: '', testMemo: '',
+    level: '', readingBook: '', grammarBook: '', vocabBook: '', bookMemo: '',
+    className: '', teacher: '', wish: '', consult: '', etc: '',
+    sample: false, createdAt: new Date().toISOString(), updatedAt: ''
+  };
+}
+function loadStudents(){
+  const out = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k.indexOf(STU_PREFIX) !== 0) continue;
+      try {
+        const o = JSON.parse(localStorage.getItem(k));
+        if (o && typeof o === 'object' && o.name != null) {
+          if (!o.id) o.id = k.slice(STU_PREFIX.length);
+          out.push(o);
+        }
+      } catch(e){}
+    }
+  } catch(e){}
+  return out;
+}
+function getStudent(id){ return loadStudents().find(s => s.id === id) || null; }
+function saveStudent(st){
+  st.updatedAt = new Date().toISOString();
+  lsSet(STU_PREFIX + st.id, JSON.stringify(st));
+}
+function deleteStudent(id){ try { localStorage.removeItem(STU_PREFIX + id); } catch(e){} }
+function stuStatusRank(s){ const i = STU_STATUSES.indexOf(s); return i < 0 ? 9 : i; }
+function sortStudents(arr){
+  return arr.slice().sort((a, b) => (stuStatusRank(a.status) - stuStatusRank(b.status)) || String(a.name || '').localeCompare(String(b.name || ''), 'ko'));
+}
+function filteredStudents(){
+  let arr = loadStudents();
+  if (stuFilter !== 'all') arr = arr.filter(s => (s.status || '재원') === stuFilter);
+  return sortStudents(arr);
+}
+
+/* ── 날짜·학습기간 계산 ── */
+function ymdValid(s){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s || ''))) return false;
+  const p = String(s).split('-').map(Number);
+  const dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  return dt.getUTCFullYear() === p[0] && dt.getUTCMonth() === p[1] - 1 && dt.getUTCDate() === p[2];
+}
+function ymdUTC(s){ const p = String(s).split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); }
+function stuPeriodInfo(st){
+  const start = st.startDate || '';
+  const endRaw = st.leaveDate || '';
+  if (!ymdValid(start)) return { text: '등원 시작일 미입력', sub: '학생 카드를 수정해 등원시작일을 넣어 주세요', short: '기간 미입력' };
+  const today = todayStr();
+  if (!ymdValid(endRaw) && start > today) {
+    const d = Math.round((ymdUTC(start) - ymdUTC(today)) / 86400000);
+    return { text: '등원 예정 (D-' + d + ')', sub: dateKo(start) + ' 시작 예정', short: 'D-' + d };
+  }
+  const end = ymdValid(endRaw) ? endRaw : today;
+  if (end < start) return { text: '날짜 확인 필요', sub: '휴원·퇴원일이 등원시작일보다 빠릅니다', short: '날짜 확인' };
+  const sp = start.split('-').map(Number);
+  const ep = end.split('-').map(Number);
+  const sy = sp[0], sm = sp[1], sd = sp[2];
+  const ey = ep[0], em = ep[1], ed = ep[2];
+  let months = (ey - sy) * 12 + (em - sm);
+  const anchor = (mm) => {
+    const y2 = sy + Math.floor((sm - 1 + mm) / 12);
+    const m2 = ((sm - 1 + mm) % 12 + 12) % 12;
+    const last = new Date(Date.UTC(y2, m2 + 1, 0)).getUTCDate();
+    return Date.UTC(y2, m2, Math.min(sd, last));
+  };
+  if (months < 0) months = 0;
+  if (anchor(months) > ymdUTC(end)) months--;
+  if (months < 0) months = 0;
+  const days = Math.round((ymdUTC(end) - anchor(months)) / 86400000);
+  const total = Math.round((ymdUTC(end) - ymdUTC(start)) / 86400000);
+  const main = months > 0 ? (months + '개월 ' + days + '일') : (days === 0 ? '오늘 시작 (0일)' : (days + '일'));
+  const endLabel = ymdValid(endRaw) ? (dateKo(end) + ' (' + (st.status === '퇴원' ? '퇴원일' : st.status === '휴원' ? '휴원일' : '종료일') + ')') : (dateKo(today) + ' 오늘 기준');
+  return { text: main, sub: dateKo(start) + ' ~ ' + endLabel + ' · 총 ' + total + '일', short: main };
+}
+
+/* ── 시간표 반 명단 후보 ── */
+function rosterCandidates(){
+  const out = [];
+  ((DATA && DATA.classes) || []).forEach(c => {
+    (c.students || []).forEach(s => {
+      if (!s || !s.name) return;
+      out.push({ idx: out.length, name: s.name, eng: s.eng || '', curGrade: s.curGrade || '', className: c.name, teachers: (c.teachers || []) });
+    });
+  });
+  return out;
+}
+
+/* ── 실시간 검색 · 자동완성 ── */
+function onStudentSearchInput(v){
+  stuQuery = v;
+  renderStudentSuggest();
+}
+function renderStudentSuggest(){
+  const box = document.getElementById('stuSuggest');
+  if (!box) return;
+  const q = (stuQuery || '').trim().toLowerCase();
+  const cards = sortStudents(loadStudents());
+  const roster = rosterCandidates();
+  const cardNames = new Set(cards.map(s => String(s.name || '').trim()));
+  const matchCard = (s) => !q || [s.name, s.eng, s.parentName, s.school, s.className, s.phone, s.parentPhone, s.level].some(x => String(x || '').toLowerCase().indexOf(q) >= 0);
+  const cardHits = cards.filter(matchCard).slice(0, q ? 8 : 6);
+  const rosterHits = q ? roster.filter(r => !cardNames.has(String(r.name || '').trim()) && (String(r.name || '').toLowerCase().indexOf(q) >= 0 || String(r.eng || '').toLowerCase().indexOf(q) >= 0)).slice(0, 8) : [];
+  stuSugItems = [];
+  let html = '';
+  if (cardHits.length) {
+    html += '<div class="stu-sug-head">저장된 학생 카드</div>';
+    cardHits.forEach(s => {
+      stuSugItems.push({ kind: 'card', id: s.id });
+      const per = stuPeriodInfo(s);
+      html += `<button type="button" class="stu-sug-item" onclick="stuClickSuggest(${stuSugItems.length - 1})">
+        <span><span class="stu-sug-main">${esc(s.name)}</span> <span class="stu-sug-sub">${esc([s.className, s.grade, s.status].filter(Boolean).join(' · '))}</span></span>
+        <span class="stu-sug-tag t-card">카드 · ${esc(per.short || '')}</span></button>`;
+    });
+  }
+  if (rosterHits.length) {
+    html += '<div class="stu-sug-head">시간표 반 명단 (' + rosterHits.length + '명) · 클릭하면 학생 카드가 만들어집니다</div>';
+    rosterHits.forEach(r => {
+      stuSugItems.push({ kind: 'roster', idx: r.idx });
+      html += `<button type="button" class="stu-sug-item" onclick="stuClickSuggest(${stuSugItems.length - 1})">
+        <span><span class="stu-sug-main">${esc(r.name)}</span>${r.eng ? ` <span class="stu-sug-sub">${esc(r.eng)}</span>` : ''} <span class="stu-sug-sub">${esc(r.className)}${r.curGrade ? ' · ' + esc(r.curGrade) : ''}</span></span>
+        <span class="stu-sug-tag t-roster">클릭 → 카드 생성</span></button>`;
+    });
+  }
+  if (q) {
+    stuSugItems.push({ kind: 'new', name: stuQuery.trim() });
+    html += `<div class="stu-sug-head">새로 만들기</div>
+      <button type="button" class="stu-sug-item" onclick="stuClickSuggest(${stuSugItems.length - 1})">
+        <span><span class="stu-sug-main">➕ &lsquo;${esc(stuQuery.trim())}&rsquo; 신규 학생 카드 만들기</span></span>
+        <span class="stu-sug-tag t-new">신규</span></button>`;
+  }
+  if (!html) html = '<div class="stu-sug-empty">일치하는 학생이 없습니다. 이름을 입력하고 &lsquo;신규 학생 카드 만들기&rsquo;를 눌러 주세요.</div>';
+  box.innerHTML = html;
+  box.hidden = false;
+}
+function stuClickSuggest(i){
+  const it = stuSugItems[i];
+  if (!it) return;
+  if (it.kind === 'card') selectStudent(it.id);
+  else if (it.kind === 'roster') createStudentFromRoster(it.idx);
+  else if (it.kind === 'new') newStudent(it.name || stuQuery.trim());
+}
+function closeStudentSuggest(){ const b = document.getElementById('stuSuggest'); if (b) b.hidden = true; }
+function onStudentSearchKey(e){
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const first = document.querySelector('#stuSuggest .stu-sug-item');
+    if (first) first.click();
+  } else if (e.key === 'Escape') { closeStudentSuggest(); }
+}
+
+/* ── 선택 · 생성 · 편집 ── */
+function selectStudent(id){
+  const st = getStudent(id);
+  if (!st) return;
+  stuSelectedId = id; stuEditing = false; stuDraft = null; stuQuery = st.name || '';
+  closeStudentSuggest();
+  render();
+}
+function createStudentFromRoster(idx){
+  const r = rosterCandidates()[idx];
+  if (!r) return;
+  const ex = loadStudents().find(s => String(s.name || '').trim() === String(r.name || '').trim());
+  if (ex) {
+    stuSelectedId = ex.id; stuEditing = true; stuDraft = Object.assign({}, ex); stuQuery = ex.name || '';
+    closeStudentSuggest();
+    render();
+    showToast('이미 학생 카드가 있어 편집 화면으로 열었습니다');
+    return;
+  }
+  const st = blankStudent();
+  st.name = r.name; st.eng = r.eng || ''; st.grade = r.curGrade || '';
+  st.className = r.className || ''; st.teacher = (r.teachers || []).join(', ');
+  st.status = '재원';
+  saveStudent(st);
+  stuSelectedId = st.id; stuEditing = true; stuDraft = Object.assign({}, st); stuQuery = st.name;
+  closeStudentSuggest();
+  render();
+  showToast('시간표 명단에서 학생 카드를 만들었습니다 · 내용을 확인하고 저장을 눌러 주세요');
+}
+function openStudentCardFromRoster(btn){
+  const name = (btn.getAttribute('data-stu-name') || '').trim();
+  if (!name) return;
+  curTab = 'students';
+  const ex = loadStudents().find(s => String(s.name || '').trim() === name);
+  if (ex) {
+    stuSelectedId = ex.id; stuEditing = false; stuDraft = null; stuQuery = ex.name || '';
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const st = blankStudent();
+  st.name = name;
+  st.className = btn.getAttribute('data-stu-cls') || '';
+  st.teacher = btn.getAttribute('data-stu-teacher') || '';
+  st.grade = btn.getAttribute('data-stu-grade') || '';
+  st.status = '재원';
+  saveStudent(st);
+  stuSelectedId = st.id; stuEditing = true; stuDraft = Object.assign({}, st); stuQuery = st.name;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('시간표 명단에서 학생 카드를 만들었습니다 · 내용을 확인하고 저장을 눌러 주세요');
+}
+function newStudent(name){
+  const st = blankStudent();
+  if (name) st.name = String(name).trim();
+  stuDraft = st; stuSelectedId = ''; stuEditing = true; stuQuery = st.name;
+  closeStudentSuggest();
+  render();
+  const inp = document.getElementById('stuF_name');
+  if (inp) { try { inp.focus(); } catch(e){} }
+  showToast('새 학생 카드입니다 · 내용을 입력하고 저장을 눌러 주세요');
+}
+function editStudent(){
+  const st = getStudent(stuSelectedId);
+  if (!st) return;
+  stuDraft = Object.assign({}, st); stuEditing = true;
+  render();
+}
+function cancelStudentEdit(){
+  stuEditing = false; stuDraft = null; render();
+}
+function saveStudentEdit(){
+  if (!stuDraft) return;
+  const d = stuDraft;
+  if (!String(d.name || '').trim()) {
+    showToast('학생 이름을 입력해 주세요');
+    const n = document.getElementById('stuF_name');
+    if (n) { try { n.focus(); } catch(e){} }
+    return;
+  }
+  const keys = ['name', 'eng', 'school', 'grade', 'birth', 'phone', 'parentName', 'parentPhone', 'shuttle', 'status', 'startDate', 'leaveDate', 'testDate', 'testMemo', 'level', 'readingBook', 'grammarBook', 'vocabBook', 'bookMemo', 'className', 'teacher', 'wish', 'consult', 'etc'];
+  keys.forEach(k => { d[k] = String(d[k] == null ? '' : d[k]).trim(); });
+  if (!d.shuttle) d.shuttle = '미정';
+  if (!d.status) d.status = '재원';
+  if (!d.id) d.id = newStudentId();
+  saveStudent(d);
+  stuSelectedId = d.id; stuEditing = false; stuDraft = null; stuQuery = d.name;
+  render();
+  showToast('학생 카드를 저장했습니다 · ' + d.name);
+}
+function deleteStudentConfirm(){
+  const st = getStudent(stuSelectedId);
+  if (!st) return;
+  if (!window.confirm("'" + st.name + "' 학생 카드를 삭제할까요?\n삭제한 카드는 되돌릴 수 없습니다. (JSON 백업 파일이 있으면 복원할 수 있습니다.)")) return;
+  deleteStudent(st.id);
+  stuSelectedId = ''; stuEditing = false; stuDraft = null; stuQuery = '';
+  render();
+  showToast('학생 카드를 삭제했습니다 · ' + st.name);
+}
+function onStuClassChange(v){
+  if (stuDraft) stuDraft.className = v;
+  const c = classByName(v);
+  if (c && stuDraft && !String(stuDraft.teacher || '').trim()) {
+    stuDraft.teacher = (c.teachers || []).join(', ');
+    const te = document.getElementById('stuF_teacher');
+    if (te) te.value = stuDraft.teacher;
+  }
+}
+function setStuFilter(f){ stuFilter = f; render(); }
+
+/* ── 렌더: 요약 카드 · 편집 폼 · 목록 ── */
+function stuKV(label, val){
+  const v = String(val == null ? '' : val).trim();
+  return `<div class="stu-kv"><dt>${esc(label)}</dt><dd class="${v ? '' : 'empty'}">${v ? esc(v) : '-'}</dd></div>`;
+}
+function studentDetailHTML(st){
+  const per = stuPeriodInfo(st);
+  const stCls = STU_STATUS_CLASS[st.status] || 'b-info';
+  return `
+    <div class="card stu-card">
+      <div class="stu-card-head">
+        <div>
+          <div class="stu-name">${esc(st.name)} <span class="badge ${stCls}">${esc(st.status || '재원')}</span>${st.sample ? ' <span class="badge b-mid">샘플 예시</span>' : ''}</div>
+          <div class="stu-sub">${esc([st.className, st.teacher ? '담당 ' + st.teacher : ''].filter(Boolean).join(' · ') || '소속 반 · 담당교사 미배정')}${(st.school || st.grade) ? ' · ' + esc([st.school, st.grade].filter(Boolean).join(' ')) : ''}</div>
+        </div>
+        <div class="stu-actions no-print">
+          <button type="button" class="btn-ghost solid" onclick="editStudent()">✏️ 수정</button>
+          <button type="button" class="btn-ghost" onclick="printStudentCard()">🖨 학생 카드 인쇄</button>
+          <button type="button" class="btn-ghost" style="color:var(--danger);border-color:var(--danger)" onclick="deleteStudentConfirm()">🗑 삭제</button>
+        </div>
+      </div>
+      <div class="stu-highlight">
+        <div class="stu-hl"><div class="k">📆 학습기간 (등원시작일 기준 자동 계산)</div><div class="v">${esc(per.text)}</div><div class="s">${esc(per.sub)}</div></div>
+        <div class="stu-hl"><div class="k">📝 레벨테스트 날짜 · 결과 메모</div><div class="v">${esc(st.testDate || '미정')}</div><div class="s">${esc(st.testMemo || '결과 메모 없음')}</div></div>
+        <div class="stu-hl"><div class="k">📚 현재 레벨</div><div class="v">${esc(st.level || '미입력')}</div><div class="s">등원시작일 ${esc(st.startDate || '미입력')}${st.leaveDate ? ' · 휴원/퇴원일 ' + esc(st.leaveDate) : ''}</div></div>
+      </div>
+      <div class="stu-grid">
+        <div class="stu-sec">
+          <h4>👤 기본정보</h4>
+          ${stuKV('이름', st.name)}${st.eng ? stuKV('영문명', st.eng) : ''}${stuKV('학교', st.school)}${stuKV('학년', st.grade)}${stuKV('생년월일', st.birth)}${stuKV('학생 연락처', st.phone)}${stuKV('보호자 성함', st.parentName)}${stuKV('보호자 연락처', st.parentPhone)}${stuKV('셔틀', st.shuttle || '미정')}
+        </div>
+        <div class="stu-sec">
+          <h4>📚 교재상황</h4>
+          ${stuKV('리딩 교재', st.readingBook)}${stuKV('문법 교재', st.grammarBook)}${stuKV('단어장', st.vocabBook)}${stuKV('배부·완료 메모', st.bookMemo)}
+          <h4 style="margin-top:10px">🏫 소속 반 · 담당교사</h4>
+          ${stuKV('소속 반', st.className)}${stuKV('담당교사', st.teacher)}
+        </div>
+        <div class="stu-sec wide">
+          <h4>💬 당부말 · 상담 메모 · 기타</h4>
+          ${stuKV('당부말', st.wish)}${stuKV('상담 메모', st.consult)}${stuKV('기타', st.etc)}
+        </div>
+      </div>
+    </div>
+  `;
+}
+function stuOpts(opts, cur){
+  return opts.map(o => `<option value="${esc(o)}" ${o === cur ? 'selected' : ''}>${esc(o)}</option>`).join('');
+}
+function studentEditorHTML(d){
+  const isNew = !getStudent(d.id);
+  const classes = (DATA && DATA.classes) || [];
+  const classNames = classes.map(c => c.name);
+  const allTeachers = Array.from(new Set([].concat(TEACHER_ORDER, ...classes.map(c => c.teachers || []))));
+  const gradeList = Array.from(new Set(STU_GRADE_OPTS.concat(d.grade ? [d.grade] : [])));
+  const levelList = Array.from(new Set(STU_LEVEL_OPTS.concat(d.level ? [d.level] : [])));
+  const classOpts = `<option value="">— 반 선택 —</option>` + classNames.map(n => `<option value="${esc(n)}" ${n === d.className ? 'selected' : ''}>${esc(n)}</option>`).join('')
+    + ((d.className && classNames.indexOf(d.className) < 0) ? `<option value="${esc(d.className)}" selected>${esc(d.className)}</option>` : '');
+  return `
+    <div class="card stu-card">
+      <div class="stu-card-head">
+        <div>
+          <div class="stu-name">${isNew ? '➕ 새 학생 카드' : '✏️ 학생 카드 수정'}${d.name ? ' · ' + esc(d.name) : ''}</div>
+          <div class="stu-sub">저장하면 이 브라우저(localStorage)에만 저장됩니다 · 개인정보는 소스 코드에 들어가지 않습니다</div>
+        </div>
+      </div>
+      <div class="stu-edit-grid" style="margin-top:8px">
+        <div><label class="field-label">학생 이름 (필수)</label>
+          <input class="field-input" id="stuF_name" value="${esc(d.name)}" placeholder="예: 김쏘윌" oninput="stuDraft.name=this.value"></div>
+        <div><label class="field-label">영문명 (선택)</label>
+          <input class="field-input" value="${esc(d.eng)}" placeholder="예: Sowell Kim" oninput="stuDraft.eng=this.value"></div>
+        <div><label class="field-label">상태</label>
+          <select class="field-select" onchange="stuDraft.status=this.value; render()">${stuOpts(STU_STATUSES, d.status || '재원')}</select></div>
+        <div><label class="field-label">소속 반 (시간표 반 목록)</label>
+          <select class="field-select" onchange="onStuClassChange(this.value)">${classOpts}</select></div>
+        <div><label class="field-label">담당교사</label>
+          <input class="field-input" id="stuF_teacher" list="stuTeacherList" value="${esc(d.teacher)}" placeholder="예: Sela" oninput="stuDraft.teacher=this.value">
+          <datalist id="stuTeacherList">${allTeachers.map(t => `<option value="${esc(t)}">`).join('')}</datalist></div>
+        <div><label class="field-label">학교</label>
+          <input class="field-input" value="${esc(d.school)}" placeholder="예: 쏘윌초등학교" oninput="stuDraft.school=this.value"></div>
+        <div><label class="field-label">학년</label>
+          <input class="field-input" list="stuGradeList" value="${esc(d.grade)}" placeholder="예: 초4" oninput="stuDraft.grade=this.value">
+          <datalist id="stuGradeList">${gradeList.map(g => `<option value="${esc(g)}">`).join('')}</datalist></div>
+        <div><label class="field-label">생년월일</label>
+          <input class="field-input" type="date" value="${esc(d.birth)}" onchange="stuDraft.birth=this.value"></div>
+        <div><label class="field-label">학생 연락처</label>
+          <input class="field-input" type="tel" value="${esc(d.phone)}" placeholder="010-0000-0000" oninput="stuDraft.phone=this.value"></div>
+        <div><label class="field-label">보호자 성함</label>
+          <input class="field-input" value="${esc(d.parentName)}" placeholder="예: 김보호" oninput="stuDraft.parentName=this.value"></div>
+        <div><label class="field-label">보호자 연락처</label>
+          <input class="field-input" type="tel" value="${esc(d.parentPhone)}" placeholder="010-0000-0000" oninput="stuDraft.parentPhone=this.value"></div>
+        <div><label class="field-label">셔틀 여부</label>
+          <select class="field-select" onchange="stuDraft.shuttle=this.value">${stuOpts(STU_SHUTTLE_OPTS, d.shuttle || '미정')}</select></div>
+        <div><label class="field-label">현재 레벨 (선택 또는 직접 입력)</label>
+          <input class="field-input" list="stuLevelList" value="${esc(d.level)}" placeholder="예: 파닉스" oninput="stuDraft.level=this.value">
+          <datalist id="stuLevelList">${levelList.map(l => `<option value="${esc(l)}">`).join('')}</datalist></div>
+        <div><label class="field-label">등원시작일</label>
+          <input class="field-input" type="date" value="${esc(d.startDate)}" onchange="stuDraft.startDate=this.value"></div>
+        <div><label class="field-label">휴원 · 퇴원일 (입력 시 그날까지 계산)</label>
+          <input class="field-input" type="date" value="${esc(d.leaveDate)}" onchange="stuDraft.leaveDate=this.value"></div>
+        <div><label class="field-label">레벨테스트 날짜</label>
+          <input class="field-input" type="date" value="${esc(d.testDate)}" onchange="stuDraft.testDate=this.value"></div>
+        <div><label class="field-label">레벨테스트 결과 · 메모</label>
+          <input class="field-input" value="${esc(d.testMemo)}" placeholder="예: 단모음 확인 · 리딩 입문 추천" oninput="stuDraft.testMemo=this.value"></div>
+        <div><label class="field-label">리딩 교재</label>
+          <input class="field-input" value="${esc(d.readingBook)}" placeholder="예: Bricks Reading 1" oninput="stuDraft.readingBook=this.value"></div>
+        <div><label class="field-label">문법 교재</label>
+          <input class="field-input" value="${esc(d.grammarBook)}" placeholder="예: Grammar Time 1" oninput="stuDraft.grammarBook=this.value"></div>
+        <div><label class="field-label">단어장</label>
+          <input class="field-input" value="${esc(d.vocabBook)}" placeholder="예: Word Master 1" oninput="stuDraft.vocabBook=this.value"></div>
+        <div><label class="field-label">교재 배부 · 완료 메모</label>
+          <input class="field-input" value="${esc(d.bookMemo)}" placeholder="예: 3종 모두 배부 완료" oninput="stuDraft.bookMemo=this.value"></div>
+        <div class="full"><label class="field-label">당부말</label>
+          <textarea class="field-textarea" placeholder="학부모님께서 꼭 전하고 싶은 말, 아이 성향, 특이사항" oninput="stuDraft.wish=this.value">${esc(d.wish)}</textarea></div>
+        <div class="full"><label class="field-label">상담 메모</label>
+          <textarea class="field-textarea" placeholder="상담 내용, 레벨테스트 후 결정 사항, 안내한 내용 등" oninput="stuDraft.consult=this.value">${esc(d.consult)}</textarea></div>
+        <div class="full"><label class="field-label">기타</label>
+          <textarea class="field-textarea" style="min-height:60px" placeholder="알게 된 경로, 관심 프로그램, 그 밖의 메모" oninput="stuDraft.etc=this.value">${esc(d.etc)}</textarea></div>
+      </div>
+      <div class="stu-actions no-print" style="margin-top:14px">
+        <button type="button" class="btn-ghost solid" onclick="saveStudentEdit()">💾 저장</button>
+        <button type="button" class="btn-ghost" onclick="cancelStudentEdit()">취소</button>
+        ${!isNew ? `<button type="button" class="btn-ghost" style="color:var(--danger);border-color:var(--danger)" onclick="deleteStudentConfirm()">🗑 삭제</button>` : ''}
+      </div>
+    </div>
+  `;
+}
+function renderStudentList(){
+  const listEl = document.getElementById('stuList');
+  if (!listEl) return;
+  const all = loadStudents();
+  const list = filteredStudents();
+  const fc = document.getElementById('stuFilterCount');
+  if (fc) fc.textContent = (list.length === all.length) ? ('전체 ' + all.length + '명') : (list.length + ' / ' + all.length + '명');
+  const lc = document.getElementById('stuListCount');
+  if (lc) lc.textContent = list.length + '명';
+  if (!list.length) {
+    listEl.innerHTML = '<div class="card stu-empty" style="grid-column:1/-1">' + (all.length
+      ? '선택한 상태의 학생 카드가 없습니다.'
+      : '아직 등록된 학생 카드가 없습니다.<br>위 검색창에 원생 이름을 입력해 <b>시간표 반 명단</b>에서 찾거나,<br>[➕ 새 학생 추가] · [📥 입학원서 불러오기]로 시작해 보세요.') + '</div>';
+    return;
+  }
+  listEl.innerHTML = list.map(s => {
+    const per = stuPeriodInfo(s);
+    const on = (s.id === stuSelectedId && !stuEditing) ? 'on' : '';
+    return `<button type="button" class="stu-mini ${on}" onclick="selectStudent('${esc(s.id)}')">
+      <span style="min-width:0">
+        <span class="stu-mini-name">${esc(s.name)}${s.sample ? ' <span class="stu-sug-tag">샘플</span>' : ''}</span>
+        <span class="stu-mini-sub" style="display:block">${esc([s.className, s.teacher, s.level].filter(Boolean).join(' · ') || '소속 반 · 레벨 미입력')}</span>
+      </span>
+      <span class="stu-mini-right">
+        <span class="badge ${STU_STATUS_CLASS[s.status] || 'b-info'}">${esc(s.status || '재원')}</span>
+        <span class="stu-mini-period" style="display:block;margin-top:3px">${esc(per.short || '')}</span>
+      </span>
+    </button>`;
+  }).join('');
+}
+function renderStudents(){
+  const all = loadStudents();
+  const cnt = (k) => all.filter(s => (s.status || '재원') === k).length;
+  const filters = ['all'].concat(STU_STATUSES);
+  const label = (f) => f === 'all' ? '전체' : f;
+  let detail = '';
+  if (stuEditing && stuDraft) {
+    detail = studentEditorHTML(stuDraft);
+  } else {
+    const sel = stuSelectedId ? all.find(s => s.id === stuSelectedId) : null;
+    if (sel) detail = studentDetailHTML(sel);
+    else detail = `<div class="card stu-empty">👆 <b>학원생 이름을 입력</b>해 실시간 검색 목록에서 학생을 선택하면<br>학습기간 · 레벨테스트 · 레벨 · 교재 · 메모가 한눈에 카드로 표시됩니다.<br>시간표 반 명단에 있는 이름은 클릭 한 번으로 새 학생 카드를 만들 수 있어요.</div>`;
+  }
+  const searchVal = stuEditing ? (stuDraft && stuDraft.name || '') : stuQuery;
+  return `
+    <div class="stats">
+      <div class="stat"><div class="k">전체 학생 카드</div><div class="v">${all.length} <small>명</small></div></div>
+      <div class="stat"><div class="k">재원</div><div class="v" style="color:var(--ok)">${cnt('재원')} <small>명</small></div></div>
+      <div class="stat"><div class="k">상담</div><div class="v" style="color:var(--accent-2)">${cnt('상담')} <small>명</small></div></div>
+      <div class="stat"><div class="k">휴원 · 퇴원</div><div class="v" style="color:var(--warn)">${cnt('휴원') + cnt('퇴원')} <small>명</small></div></div>
+    </div>
+    <div class="admin-tools no-print">
+      <div class="row grow">
+        <div class="stu-search-wrap">
+          <input class="search" id="stuSearch" placeholder="학원생 이름 입력 → 실시간 검색 · 자동완성" autocomplete="off"
+                 value="${esc(searchVal)}"
+                 oninput="onStudentSearchInput(this.value)" onkeydown="onStudentSearchKey(event)">
+          <div class="stu-suggest" id="stuSuggest" hidden></div>
+        </div>
+        <button type="button" class="btn-ghost solid" onclick="newStudent('')">➕ 새 학생 추가</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn-ghost solid" onclick="openAdmissionImport()">📥 입학원서 불러오기</button>
+        <button type="button" class="btn-ghost" onclick="exportStudentsCSV()">⬇ CSV 저장</button>
+        <button type="button" class="btn-ghost" onclick="printStudents()">🖨 A4 인쇄 / PDF</button>
+        <button type="button" class="btn-ghost" onclick="exportJSON()">⬇ JSON 백업</button>
+        <button type="button" class="btn-ghost" onclick="document.getElementById('jsonFile').click()">⬆ JSON 불러오기</button>
+        <a class="btn-ghost" href="../admission/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">📝 웹 입학원서 열기</a>
+      </div>
+      <div class="row">
+        <span class="tool-label">상태</span>
+        ${filters.map(f => `<button type="button" class="pill ${stuFilter === f ? 'active' : ''}" onclick="setStuFilter('${f}')">${label(f)}</button>`).join('')}
+        <span class="filter-count" id="stuFilterCount"></span>
+      </div>
+      <div class="row">
+        <button type="button" class="btn-ghost" onclick="addSampleStudents()">🎲 샘플 예시 데이터 추가</button>
+        <span class="count-sub">학생 정보는 이 브라우저에만 저장됩니다 · JSON 백업으로 보관하세요</span>
+      </div>
+    </div>
+    <div id="stuDetail">${detail}</div>
+    <div class="section-title"><span>학생 카드 목록</span><span class="count-sub" id="stuListCount"></span></div>
+    <div id="stuList" class="stu-list-grid"></div>
+  `;
+}
+
+/* ── CSV 내보내기 ── */
+function exportStudentsCSV(){
+  const list = filteredStudents();
+  const head = ['이름', '영문명', '상태', '소속 반', '담당교사', '학습기간', '등원시작일', '휴원·퇴원일', '레벨테스트 날짜', '레벨테스트 결과·메모', '현재 레벨', '학교', '학년', '생년월일', '학생 연락처', '보호자 성함', '보호자 연락처', '셔틀', '리딩 교재', '문법 교재', '단어장', '교재 배부·완료 메모', '당부말', '상담 메모', '기타'];
+  const lines = [head.join(',')];
+  list.forEach(s => {
+    const per = stuPeriodInfo(s);
+    lines.push([s.name, s.eng, s.status, s.className, s.teacher, per.text + ' (' + per.sub + ')', s.startDate, s.leaveDate, s.testDate, s.testMemo, s.level, s.school, s.grade, s.birth, s.phone, s.parentName, s.parentPhone, s.shuttle, s.readingBook, s.grammarBook, s.vocabBook, s.bookMemo, s.wish, s.consult, s.etc].map(csvCell).join(','));
+  });
+  const csv = '\ufeff' + lines.join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = '쏘윌아이_학생관리_' + todayStr() + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  showToast('학생 관리 CSV로 저장했습니다 · ' + list.length + '명');
+}
+
+/* ── 인쇄 / PDF ── */
+function stuPrintListHTML(list){
+  const rows = list.map(s => {
+    const per = stuPeriodInfo(s);
+    const books = [s.readingBook ? '리딩: ' + s.readingBook : '', s.grammarBook ? '문법: ' + s.grammarBook : '', s.vocabBook ? '단어: ' + s.vocabBook : ''].filter(Boolean).join('\n');
+    const contact = [s.parentName, s.parentPhone].filter(Boolean).join(' ');
+    const memo = [s.wish ? '당부: ' + s.wish : '', s.consult ? '상담: ' + s.consult : '', s.etc ? '기타: ' + s.etc : ''].filter(Boolean).join('\n');
+    return `<tr>
+      <td><b>${esc(s.name)}</b>${s.grade ? '<br>' + esc(s.grade) : ''}<br><span style="font-size:8px">${esc(s.status || '재원')}</span></td>
+      <td>${esc([s.className, s.teacher].filter(Boolean).join(' / ') || '-')}</td>
+      <td>${esc(s.startDate || '-')}${s.leaveDate ? '<br>~' + esc(s.leaveDate) : ''}<br><b>${esc(per.text)}</b></td>
+      <td>${esc(s.level || '-')}${s.testDate ? '<br><span style="font-size:8px">테스트 ' + esc(s.testDate) + '</span>' : ''}</td>
+      <td class="stu-cell">${esc(books || '-')}${s.bookMemo ? '\n' + esc(s.bookMemo) : ''}</td>
+      <td class="stu-cell">${esc(contact || '-')}${s.phone ? '\n' + esc(s.phone) : ''}${s.shuttle && s.shuttle !== '미정' ? '\n셔틀 ' + esc(s.shuttle) : ''}</td>
+      <td class="stu-cell">${esc(memo || '-')}</td>
+    </tr>`;
+  }).join('');
+  return `
+    <div class="print-head">
+      <h2>쏘윌아이영어학원 · 학생 관리 카드</h2>
+      <div class="meta">출력일 ${todayStr()} · ${list.length}명${stuFilter !== 'all' ? ' · ' + stuFilter : ''}</div>
+    </div>
+    <table class="print-table">
+      <thead><tr><th style="width:11%">이름 · 상태</th><th style="width:12%">반 · 담당교사</th><th style="width:13%">등원일 · 학습기간</th><th style="width:10%">레벨</th><th style="width:17%">교재상황</th><th style="width:13%">보호자 · 연락처</th><th style="width:24%">당부말 · 상담 · 기타</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="7" style="text-align:center">학생 카드가 없습니다.</td></tr>'}</tbody>
+    </table>
+    <div class="print-foot"><span>학습기간은 등원시작일 ~ 오늘(휴원·퇴원 시 해당일) 기준 자동 계산입니다.</span><span>쏘윌아이영어학원</span></div>
+  `;
+}
+function buildStudentListPrint(list){
+  const el = document.getElementById('printArea');
+  if (!el) return;
+  el.innerHTML = stuPrintListHTML(list);
+}
+function stuPrintCardHTML(st){
+  const per = stuPeriodInfo(st);
+  return `
+    <div class="print-head">
+      <h2>쏘윌아이영어학원 · 학생 카드</h2>
+      <div class="meta">출력일 ${todayStr()}</div>
+    </div>
+    <table class="print-table stu-print-card">
+      <tbody>
+        <tr><th>이름</th><td><b style="font-size:11px">${esc(st.name)}</b></td><th>상태</th><td>${esc(st.status || '재원')}</td></tr>
+        <tr><th>소속 반</th><td>${esc(st.className || '-')}</td><th>담당교사</th><td>${esc(st.teacher || '-')}</td></tr>
+        <tr><th>학습기간</th><td colspan="3"><b>${esc(per.text)}</b> · ${esc(per.sub)}</td></tr>
+        <tr><th>등원시작일</th><td>${esc(st.startDate || '-')}</td><th>휴원·퇴원일</th><td>${esc(st.leaveDate || '-')}</td></tr>
+        <tr><th>학교 / 학년</th><td>${esc([st.school, st.grade].filter(Boolean).join(' ') || '-')}</td><th>생년월일</th><td>${esc(st.birth || '-')}</td></tr>
+        <tr><th>학생 연락처</th><td>${esc(st.phone || '-')}</td><th>셔틀</th><td>${esc(st.shuttle || '미정')}</td></tr>
+        <tr><th>보호자 성함</th><td>${esc(st.parentName || '-')}</td><th>보호자 연락처</th><td>${esc(st.parentPhone || '-')}</td></tr>
+        <tr><th>레벨테스트</th><td>${esc(st.testDate || '미정')}</td><th>현재 레벨</th><td>${esc(st.level || '-')}</td></tr>
+      </tbody>
+    </table>
+    <div class="print-sec"><b>레벨테스트 결과 · 메모</b>${esc(st.testMemo || '-')}</div>
+    <div class="print-sec"><b>교재상황</b>리딩 교재: ${esc(st.readingBook || '-')}
+문법 교재: ${esc(st.grammarBook || '-')}
+단어장: ${esc(st.vocabBook || '-')}
+배부·완료 메모: ${esc(st.bookMemo || '-')}</div>
+    <div class="print-sec"><b>당부말</b>${esc(st.wish || '-')}</div>
+    <div class="print-sec"><b>상담 메모</b>${esc(st.consult || '-')}</div>
+    <div class="print-sec"><b>기타</b>${esc(st.etc || '-')}</div>
+    <div class="print-foot"><span>쏘윌아이영어학원 · 학생 관리 카드</span><span>${esc(todayStr())}</span></div>
+  `;
+}
+function printStudents(){
+  const list = filteredStudents();
+  buildStudentListPrint(list);
+  showToast('인쇄 창을 엽니다 · PDF로 저장하려면 대상을 "PDF로 저장"으로 고르세요');
+  setTimeout(() => { try { window.print(); } catch(e){ showToast('이 화면에서는 인쇄를 열 수 없습니다. PC 브라우저에서 사용해 주세요.'); } }, 200);
+}
+function printStudentCard(){
+  const st = getStudent(stuSelectedId);
+  if (!st) { showToast('인쇄할 학생 카드를 먼저 선택해 주세요'); return; }
+  const el = document.getElementById('printArea');
+  if (!el) return;
+  el.innerHTML = stuPrintCardHTML(st);
+  showToast('학생 카드 인쇄 창을 엽니다 · PDF로 저장하려면 대상을 "PDF로 저장"으로 고르세요');
+  setTimeout(() => { try { window.print(); } catch(e){ showToast('이 화면에서는 인쇄를 열 수 없습니다.'); } }, 200);
+}
+
+/* ── 웹 입학원서 불러오기 ── */
+function decodeB64Utf8(b64){
+  const s = String(b64 || '').replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function parseAdmissionText(txt){
+  let t = String(txt || '').trim();
+  if (!t) throw new Error('내용이 비어 있습니다');
+  t = t.replace(/^```[a-z]*\s*/i, '').replace(/\s*```$/, '').trim();
+  const tryParse = (s) => { try { return JSON.parse(s); } catch(e){ return null; } };
+  let obj = null;
+  if (/^SOWILL[-_]?ADM[:：]/i.test(t)) {
+    obj = tryParse(decodeB64Utf8(t.replace(/^SOWILL[-_]?ADM[:：]\s*/i, '').trim()));
+  } else {
+    obj = tryParse(t);
+    if (!obj) { try { obj = tryParse(decodeB64Utf8(t)); } catch(e){} }
+  }
+  if (!obj) throw new Error('JSON 형식이 아닙니다');
+  const arr = Array.isArray(obj) ? obj : (Array.isArray(obj.items) ? obj.items : [obj]);
+  return arr;
+}
+function studentFromAdmission(o){
+  const s = (o && o.student) ? o.student : ((o && o.data && o.data.student) ? o.data.student : (o || {}));
+  const str = v => String(v == null ? '' : v).trim();
+  const rec = blankStudent();
+  rec.id = '';
+  rec.name = str(s.name || s.studentName);
+  rec.school = str(s.school); rec.grade = str(s.grade); rec.birth = str(s.birth); rec.phone = str(s.phone);
+  rec.parentName = str(s.parentName); rec.parentPhone = str(s.parentPhone);
+  rec.level = str(s.level);
+  rec.testDate = (s.testDate && /^\d{4}-\d{2}-\d{2}$/.test(str(s.testDate))) ? str(s.testDate) : '';
+  rec.testMemo = [str(s.testTime), str(s.testMemo)].filter(Boolean).join(' · ');
+  rec.startDate = (s.startDate && /^\d{4}-\d{2}-\d{2}$/.test(str(s.startDate))) ? str(s.startDate) : '';
+  rec.wish = str(s.wish);
+  const sh = str(s.shuttle);
+  rec.shuttle = (sh === '이용' || sh === '희망' || sh === '예' || sh === 'O' || sh === 'Y') ? '이용'
+    : ((sh === '미이용' || sh === '미희망' || sh === '아니오' || sh === 'N') ? '미이용' : '미정');
+  rec.status = '상담';
+  const extras = [];
+  if (str(s.source)) extras.push('알게 된 경로: ' + str(s.source));
+  if (s.winterInterest) extras.push('2027 겨울특강: 관심 있음');
+  if (s.bookClubInterest) extras.push('원서 북클럽: 관심 있음');
+  if (o && o.createdAt) extras.push('입학원서 작성일: ' + String(o.createdAt).slice(0, 10));
+  rec.etc = extras.join('\n');
+  rec.fromAdmission = true;
+  rec.admissionAt = (o && o.createdAt) || new Date().toISOString();
+  return rec;
+}
+function openAdmissionImport(){
+  modal(`<h3 class="modal-title">📥 입학원서 불러오기</h3>
+    <p class="modal-sub">웹 입학원서(<a href="../admission/" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">/admission/</a>)에서 <b>관리용 JSON 복사</b>한 내용을 그대로 붙여넣거나, 내려받은 JSON 파일을 골라 주세요. 학생 카드가 자동으로 만들어집니다.</p>
+    <label class="field-label" style="margin-top:0">입학원서 JSON · 코드 붙여넣기</label>
+    <textarea class="field-textarea" id="admImportText" style="min-height:170px;font-size:12px" placeholder='{"app":"sowill-admission","student":{"name":"...","parentPhone":"..."}}'></textarea>
+    <div style="margin-top:8px">
+      <input type="file" id="admImportFile" accept="application/json,.json,.txt" onchange="readAdmissionFile(this)" style="font-size:12px">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost" onclick="closeModal()">취소</button>
+      <button type="button" class="btn-ghost solid" onclick="importAdmissionFromText()">학생 카드로 불러오기</button>
+    </div>`);
+}
+function readAdmissionFile(inp){
+  const f = inp && inp.files && inp.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const ta = document.getElementById('admImportText');
+    if (ta) ta.value = String(rd.result || '');
+    showToast('파일을 읽었습니다 · [학생 카드로 불러오기]를 눌러 주세요');
+  };
+  rd.readAsText(f);
+}
+function importAdmissionFromText(){
+  const el = document.getElementById('admImportText');
+  const txt = el ? el.value : '';
+  let objs;
+  try { objs = parseAdmissionText(txt); }
+  catch(ex) { showToast('입학원서를 읽을 수 없습니다 · ' + ex.message); return; }
+  if (!objs.length) { showToast('입학원서 내용이 비어 있습니다'); return; }
+  let created = 0, updated = 0, lastId = '', names = [];
+  try {
+    objs.forEach(o => {
+      const rec = studentFromAdmission(o);
+      if (!rec.name) throw new Error('학생 이름이 없는 입학원서가 있습니다');
+      const cards = loadStudents();
+      const ex = cards.find(s => String(s.name || '').trim() === rec.name);
+      if (ex) {
+        const merged = Object.assign({}, ex);
+        Object.keys(rec).forEach(k => {
+          if (k === 'id' || k === 'status') return;
+          if (k === 'shuttle' && rec.shuttle === '미정') return;
+          if (rec[k] !== '' && rec[k] != null) merged[k] = rec[k];
+        });
+        merged.id = ex.id; merged.status = ex.status || '재원';
+        saveStudent(merged); updated++; lastId = merged.id;
+      } else {
+        rec.id = newStudentId();
+        saveStudent(rec); created++; lastId = rec.id;
+      }
+      names.push(rec.name);
+    });
+  } catch(ex) { showToast('입학원서를 반영하지 못했습니다 · ' + ex.message); return; }
+  closeModal();
+  stuSelectedId = lastId; stuEditing = false; stuDraft = null; stuQuery = (names.length === 1 ? names[0] : '');
+  render();
+  const parts = [];
+  if (created) parts.push('신규 학생 카드 ' + created + '개 생성');
+  if (updated) parts.push('기존 학생 카드 ' + updated + '개 반영');
+  showToast('입학원서 불러오기 완료 · ' + parts.join(' · '));
+}
+
+/* ── 샘플 예시 데이터 ── */
+function addSampleStudents(){
+  const classes = (DATA && DATA.classes) || [];
+  const c1 = classes.find(c => /파닉스/.test(c.name)) || classes[0] || null;
+  const c2 = classes.find(c => /예비중/.test(c.name)) || classes[1] || classes[0] || null;
+  const samples = [
+    {
+      id: 'stu_sample_1', sample: true, name: '홍길동 (샘플)', eng: 'Gildong Hong', school: '쏘윌초등학교', grade: '초4', birth: '2017-03-15', phone: '010-0000-0001',
+      parentName: '홍보호 (샘플)', parentPhone: '010-0000-0002', shuttle: '이용', status: '재원',
+      startDate: '2026-09-01', leaveDate: '', testDate: '2026-08-25', testMemo: '파닉스 단모음 확인 · 리딩 입문 추천',
+      level: '파닉스', readingBook: 'Bricks Reading 1', grammarBook: 'Grammar Time 1', vocabBook: 'Word Master 1', bookMemo: '3종 모두 배부 완료 (샘플)',
+      className: c1 ? c1.name : '', teacher: c1 ? (c1.teachers || []).join(', ') : '',
+      wish: '단어 암기를 어려워해요. 천천히 반복해 주시면 좋겠습니다.', consult: '레벨테스트 후 입학 확정 · 셔틀 이용 안내 완료 (샘플)', etc: '샘플 예시 데이터입니다. 실제 학생 정보가 아닙니다.'
+    },
+    {
+      id: 'stu_sample_2', sample: true, name: '김상담 (샘플)', eng: 'Sangdam Kim', school: '쏘윌중학교', grade: '중1', birth: '2014-07-02', phone: '',
+      parentName: '김보호 (샘플)', parentPhone: '010-0000-0003', shuttle: '미정', status: '상담',
+      startDate: '2027-01-05', leaveDate: '', testDate: '2026-12-26', testMemo: '오후 3시 희망 · 예비중 문법 진단 희망',
+      level: '중등 준비', readingBook: '', grammarBook: '', vocabBook: '', bookMemo: '',
+      className: c2 ? c2.name : '', teacher: c2 ? (c2.teachers || []).join(', ') : '',
+      wish: '중학교 입학 전 문법 기초를 잡아 주세요.', consult: '입학원서 불러오기 예시 · 상담 예정 (샘플)', etc: '알게 된 경로: 네이버 블로그 (샘플)'
+    }
+  ];
+  const existing = loadStudents();
+  let added = 0;
+  samples.forEach(s => {
+    if (existing.some(x => x.id === s.id)) return;
+    const st = Object.assign(blankStudent(), s);
+    st.id = s.id;
+    saveStudent(st); added++;
+  });
+  if (!stuSelectedId && added) { stuSelectedId = samples[0].id; stuQuery = samples[0].name; }
+  stuEditing = false; stuDraft = null;
+  render();
+  showToast(added ? '샘플 예시 데이터 ' + added + '개를 추가했습니다 (언제든 삭제 가능)' : '샘플 예시 데이터는 이미 추가되어 있습니다');
+}
+
 /* ══════════ render ══════════ */
 function render(){
   if (!DATA) return;
@@ -1360,6 +2190,10 @@ function render(){
     buildPrintArea();
   } else if (curTab === 'decisions') {
     app.innerHTML = renderDecisions();
+    buildPrintArea();
+  } else if (curTab === 'students') {
+    app.innerHTML = renderStudents();
+    renderStudentList();
     buildPrintArea();
   }
 }
@@ -2159,6 +2993,8 @@ async function unlockWithPin(pin){
 
 (function boot(){
   const qs = new URLSearchParams(location.search);
+  const tabParam = qs.get('tab');
+  if (tabParam && ['admin','reports','rosters','rooms','teachers','new70','decisions','students'].indexOf(tabParam) >= 0) curTab = tabParam;
   if (qs.get('hw')) { showHw(qs.get('hw')); return; }
   if (qs.get('mode') === 'teacher') { showTeacherRoom(); return; }
   if (PAYLOAD.mode === 'plain') {

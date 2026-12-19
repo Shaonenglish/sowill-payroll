@@ -8,3 +8,5 @@
 ## 함께 쓰는 페이지
 
 - 수업·반별 관리(관리자 총괄·교재·CSV/PDF/JSON): https://shaonenglish.github.io/sowill-payroll/timetable/
+- 학생 관리 탭 바로 열기: https://shaonenglish.github.io/sowill-payroll/timetable/?tab=students
+- 웹 입학원서(공개 페이지, PIN 없음): https://shaonenglish.github.io/sowill-payroll/admission/
