@@ -15,17 +15,18 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>쏘윌아이 캘린더 | 쏘윌아이영어학원 학사 일정·겨울특강</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>쏘윌아이 캘린더 | 쏘윌아이영어학원 홈페이지</title>
   <meta name="description" content="쏘윌아이영어학원의 2027 겨울특강·휴강·공휴일·신학기 개강 일정을 한눈에 확인하세요. 서울대입구역 초중등 영어 전문학원.">
   <meta name="keywords" content="쏘윌아이영어학원,쏘윌아이 캘린더,2027 겨울특강,봉천동 영어학원,서울대입구역 영어학원,학원 일정,학사일정">
   <meta name="theme-color" content="#6933AB">
+  <meta name="theme-color" content="#0F0B17" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236933AB'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='800' font-style='italic' text-anchor='middle' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
   <!-- 카카오톡·SNS 공유용 Open Graph -->
   <meta property="og:title" content="쏘윌아이 캘린더 | 쏘윌아이영어학원 학사 일정·겨울특강">
   <meta property="og:description" content="2027 겨울특강부터 신학기 개강까지 — 쏘윌아이영어학원 학원 일정을 한눈에 확인하세요.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="쏘윌아이영어학원">
+  <meta property="og:site_name" content="쏘윌아이영어학원 홈페이지">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://shaonenglish.github.io/sowill-payroll/calendar/">
   <meta property="og:image" content="https://shaonenglish.github.io/sowill-payroll/admission/sowill_logo_purple.png">
@@ -34,25 +35,64 @@
   <meta property="og:image:height" content="171">
   <meta property="og:image:alt" content="쏘윌아이영어학원 로고 — So will ELITE ENGLISH EDUCATION">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="쏘윌아이 캘린더 | 쏘윌아이영어학원 학사 일정·겨울특강">
+  <meta name="twitter:title" content="쏘윌아이 캘린더 | 쏘윌아이영어학원 홈페이지">
   <meta name="twitter:description" content="2027 겨울특강부터 신학기 개강까지 — 쏘윌아이영어학원 학원 일정을 한눈에 확인하세요.">
 <style>
 /* ==========================================================================
    1. 기본 설정 — 쏘윌아이영어학원 브랜드 보라(#6933AB) + 따뜻한 카드형 UI
    ========================================================================== */
 :root{
+  color-scheme:light;
   --purple:#6933AB;
   --purple-dark:#53268C;
   --purple-2:#7E4CC2;
   --purple-soft:#F3EEFA;
   --purple-soft-2:#E5D9F5;
+  --accent-ink:#53268C;
+  --accent-border:#D6C5EE;
   --ink:#221A31;
   --ink-2:#4A4159;
   --muted:#7A728B;
   --line:#E7E1EF;
+  --line-soft:#EFE9F7;
+  --line-input:#E2D8F0;
   --bg:#FAF8FD;
   --surface:#FFFFFF;
+  --surface-subtle:#FDFBFF;
+  --surface-head:#FEFDFF;
+  --surface-hover:#FCFAFF;
+  --surface-detail:#FCFAFF;
+  --header-bg:rgba(255,255,255,.94);
+  --utility-bg:#F7F3FC;
+  --utility-sep:#DDD4EA;
+  --hero-bg:linear-gradient(150deg,#F1E9FA 0%,#F8F4FE 45%,#FFF8EF 100%);
+  --hero-border:#E8DFF4;
+  --cal-sec-bg:linear-gradient(180deg,#FAF8FD 0%,#F7F3FB 100%);
+  --share-bg:linear-gradient(140deg,#F8F4FE 0%,#FFFBF5 100%);
   --warm:#FFF7EC;
+  --warm-ink:#8A5A12;
+  --sun-text:#C53030;
+  --sat-text:#2563EB;
+  --holiday-ink:#B91C1C;
+  --day-hover-border:rgba(105,51,171,.45);
+  --up-item-border:#E9DFF5;
+  --ev-border:#EBE4F5;
+  --ev-holiday-bg:#FFFAFA;
+  --ev-holiday-border:#F6DADA;
+  --ev-off-bg:#FBFCFE;
+  --ev-off-border:#E3E9F1;
+  --dash-border:#DCD1EC;
+  --toast-bg:rgba(34,26,49,.94);
+  --footer-bg:#221A31;
+  --nav-bg:rgba(255,255,255,.96);
+  --nav-ink:#7A728B;
+  --chip-class-bg:#E3EDFF; --chip-class-ink:#1D4ED8;
+  --chip-special-bg:#EFE7FA; --chip-special-ink:#53268C;
+  --chip-exam-bg:#FFEDD9; --chip-exam-ink:#C2410C;
+  --chip-event-bg:#FCE7F3; --chip-event-ink:#BE185D;
+  --chip-consult-bg:#D9F4EE; --chip-consult-ink:#0F766E;
+  --chip-off-bg:#EDF1F6; --chip-off-ink:#475569;
+  --chip-holiday-bg:#FDE7E7; --chip-holiday-ink:#B91C1C;
   --header-h:62px;
   --utility-h:0px;
   --cat-class:#2563EB;
@@ -66,8 +106,134 @@
 @media (min-width:768px){
   :root{ --header-h:74px; --utility-h:36px; }
 }
+
+/* ==========================================================================
+   다크 모드 — 시스템 설정(prefers-color-scheme) 또는 테마 토글(html[data-theme])
+   ========================================================================== */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --purple:#6933AB;
+    --purple-dark:#53268C;
+    --purple-2:#B794F6;
+    --purple-soft:#2C2045;
+    --purple-soft-2:#3A2B58;
+    --accent-ink:#C9AEFB;
+    --accent-border:#4A3970;
+    --ink:#F2ECFA;
+    --ink-2:#CFC4E2;
+    --muted:#A69ABC;
+    --line:#33284A;
+    --line-soft:#2E2442;
+    --line-input:#3F3259;
+    --bg:#0F0B17;
+    --surface:#1A1426;
+    --surface-subtle:#1E1830;
+    --surface-head:#201931;
+    --surface-hover:#231B36;
+    --surface-detail:#181224;
+    --header-bg:rgba(22,16,33,.94);
+    --utility-bg:#151022;
+    --utility-sep:#3A2E52;
+    --hero-bg:linear-gradient(150deg,#1E1530 0%,#171126 45%,#1A141C 100%);
+    --hero-border:#30254A;
+    --cal-sec-bg:linear-gradient(180deg,#0F0B17 0%,#120D1D 100%);
+    --share-bg:linear-gradient(140deg,#1D1630 0%,#1A1520 100%);
+    --warm:#33260F;
+    --warm-ink:#F3D28C;
+    --sun-text:#F87171;
+    --sat-text:#60A5FA;
+    --holiday-ink:#F87171;
+    --day-hover-border:#7B57C4;
+    --up-item-border:#352A50;
+    --ev-border:#322848;
+    --ev-holiday-bg:#2A1719;
+    --ev-holiday-border:#5B2A2E;
+    --ev-off-bg:#1C1A26;
+    --ev-off-border:#30364A;
+    --dash-border:#3D3059;
+    --toast-bg:rgba(62,50,88,.97);
+    --footer-bg:#0B0812;
+    --nav-bg:rgba(20,15,30,.96);
+    --nav-ink:#A69ABC;
+    --chip-class-bg:#1E3157; --chip-class-ink:#93C5FD;
+    --chip-special-bg:#35245A; --chip-special-ink:#D6BCFA;
+    --chip-exam-bg:#43250F; --chip-exam-ink:#FDBA74;
+    --chip-event-bg:#451B32; --chip-event-ink:#F9A8D4;
+    --chip-consult-bg:#0F3A35; --chip-consult-ink:#5EEAD4;
+    --chip-off-bg:#28303F; --chip-off-ink:#CBD5E1;
+    --chip-holiday-bg:#421719; --chip-holiday-ink:#FCA5A5;
+    --cat-class:#60A5FA;
+    --cat-special:#B794F6;
+    --cat-exam:#FB923C;
+    --cat-event:#F472B6;
+    --cat-consult:#2DD4BF;
+    --cat-off:#94A3B8;
+    --cat-holiday:#F87171;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --purple:#6933AB;
+  --purple-dark:#53268C;
+  --purple-2:#B794F6;
+  --purple-soft:#2C2045;
+  --purple-soft-2:#3A2B58;
+  --accent-ink:#C9AEFB;
+  --accent-border:#4A3970;
+  --ink:#F2ECFA;
+  --ink-2:#CFC4E2;
+  --muted:#A69ABC;
+  --line:#33284A;
+  --line-soft:#2E2442;
+  --line-input:#3F3259;
+  --bg:#0F0B17;
+  --surface:#1A1426;
+  --surface-subtle:#1E1830;
+  --surface-head:#201931;
+  --surface-hover:#231B36;
+  --surface-detail:#181224;
+  --header-bg:rgba(22,16,33,.94);
+  --utility-bg:#151022;
+  --utility-sep:#3A2E52;
+  --hero-bg:linear-gradient(150deg,#1E1530 0%,#171126 45%,#1A141C 100%);
+  --hero-border:#30254A;
+  --cal-sec-bg:linear-gradient(180deg,#0F0B17 0%,#120D1D 100%);
+  --share-bg:linear-gradient(140deg,#1D1630 0%,#1A1520 100%);
+  --warm:#33260F;
+  --warm-ink:#F3D28C;
+  --sun-text:#F87171;
+  --sat-text:#60A5FA;
+  --holiday-ink:#F87171;
+  --day-hover-border:#7B57C4;
+  --up-item-border:#352A50;
+  --ev-border:#322848;
+  --ev-holiday-bg:#2A1719;
+  --ev-holiday-border:#5B2A2E;
+  --ev-off-bg:#1C1A26;
+  --ev-off-border:#30364A;
+  --dash-border:#3D3059;
+  --toast-bg:rgba(62,50,88,.97);
+  --footer-bg:#0B0812;
+  --nav-bg:rgba(20,15,30,.96);
+  --nav-ink:#A69ABC;
+  --chip-class-bg:#1E3157; --chip-class-ink:#93C5FD;
+  --chip-special-bg:#35245A; --chip-special-ink:#D6BCFA;
+  --chip-exam-bg:#43250F; --chip-exam-ink:#FDBA74;
+  --chip-event-bg:#451B32; --chip-event-ink:#F9A8D4;
+  --chip-consult-bg:#0F3A35; --chip-consult-ink:#5EEAD4;
+  --chip-off-bg:#28303F; --chip-off-ink:#CBD5E1;
+  --chip-holiday-bg:#421719; --chip-holiday-ink:#FCA5A5;
+  --cat-class:#60A5FA;
+  --cat-special:#B794F6;
+  --cat-exam:#FB923C;
+  --cat-event:#F472B6;
+  --cat-consult:#2DD4BF;
+  --cat-off:#94A3B8;
+  --cat-holiday:#F87171;
+}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
 body{
   margin:0;
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
@@ -93,7 +259,7 @@ main{flex:1}
    2. 머리글 — 로고 + 메뉴(입학원서·겨울특강 신청·네이버 블로그·교재몰·전화)
    ========================================================================== */
 .site-header{position:fixed;top:0;left:0;width:100%;z-index:60;display:flex;flex-direction:column}
-.utility{display:none;background:#F7F3FC;border-bottom:1px solid var(--line)}
+.utility{display:none;background:var(--utility-bg);border-bottom:1px solid var(--line)}
 @media (min-width:768px){ .utility{display:block} }
 .utility-inner{
   max-width:1240px;margin:0 auto;padding:0 32px;height:36px;
@@ -102,10 +268,10 @@ main{flex:1}
 }
 .utility-group{display:flex;align-items:center;gap:12px}
 .utility-group a{display:inline-flex;align-items:center;gap:4px;transition:color .2s}
-.utility-group a:hover{color:var(--purple)}
-.utility-sep{width:1px;height:11px;background:#DDD4EA}
+.utility-group a:hover{color:var(--accent-ink)}
+.utility-sep{width:1px;height:11px;background:var(--utility-sep)}
 .main-bar{
-  background:rgba(255,255,255,.94);
+  background:var(--header-bg);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
   box-shadow:0 6px 20px -16px rgba(53,24,104,.4);
@@ -121,7 +287,7 @@ main{flex:1}
   font-size:14.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;
   transition:color .2s,background .2s;
 }
-.nav-link:hover{color:var(--purple-dark);background:var(--purple-soft)}
+.nav-link:hover{color:var(--accent-ink);background:var(--purple-soft)}
 .nav-tel{
   display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;margin-left:8px;
   border-radius:999px;background:var(--purple);color:#fff;font-size:14px;font-weight:800;
@@ -136,13 +302,13 @@ main{flex:1}
 }
 .menu-toggle{
   display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex-shrink:0;
-  border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink-2);cursor:pointer;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-2);cursor:pointer;
 }
 .menu-toggle svg{width:22px;height:22px}
 @media (min-width:768px){ .menu-toggle{display:none} }
 .mobile-menu{
   position:fixed;top:calc(var(--header-h) + var(--utility-h));left:0;width:100%;z-index:59;
-  background:#fff;border-bottom:1px solid var(--line);
+  background:var(--surface);border-bottom:1px solid var(--line);
   box-shadow:0 18px 30px -18px rgba(53,24,104,.4);
   max-height:0;opacity:0;overflow:hidden;transition:max-height .3s,opacity .25s;
 }
@@ -153,7 +319,7 @@ main{flex:1}
   display:flex;align-items:center;justify-content:space-between;
   padding:13px 12px;border-radius:12px;font-size:15.5px;font-weight:700;color:var(--ink-2);
 }
-.mobile-link:hover{background:var(--purple-soft);color:var(--purple-dark)}
+.mobile-link:hover{background:var(--purple-soft);color:var(--accent-ink)}
 .mobile-link svg{width:15px;height:15px;color:#B3A5C8}
 .mobile-link.mobile-tel{margin-top:8px;justify-content:center;gap:8px;background:var(--purple);color:#fff}
 .mobile-link.mobile-tel:hover{background:var(--purple-dark);color:#fff}
@@ -165,8 +331,8 @@ main{flex:1}
 .hero{
   position:relative;overflow:hidden;
   padding:26px 0 22px;
-  background:linear-gradient(150deg,#F1E9FA 0%,#F8F4FE 45%,#FFF8EF 100%);
-  border-bottom:1px solid #E8DFF4;
+  background:var(--hero-bg);
+  border-bottom:1px solid var(--hero-border);
 }
 .hero::after{
   content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;
@@ -180,14 +346,14 @@ main{flex:1}
 @media (min-width:768px){ .hero{padding:52px 0 42px} }
 .hero .eyebrow{
   margin:0 0 8px;font-size:12px;line-height:1.4;font-weight:800;
-  letter-spacing:.08em;color:var(--purple);
+  letter-spacing:.08em;color:var(--accent-ink);
 }
 @media (min-width:768px){ .hero .eyebrow{font-size:14px} }
 .hero h1{
   margin:0 0 10px;font-size:32px;line-height:1.22;font-weight:800;
   letter-spacing:-.03em;color:var(--ink);word-break:keep-all;
 }
-.hero h1 em{font-style:normal;color:var(--purple)}
+.hero h1 em{font-style:normal;color:var(--accent-ink)}
 @media (min-width:768px){ .hero h1{font-size:50px} }
 .hero-lead{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
 .hero-lead strong{font-weight:800;color:var(--ink);background:linear-gradient(transparent 64%,rgba(126,76,194,.18) 64%);padding:0 1px;border-radius:2px}
@@ -195,25 +361,25 @@ main{flex:1}
 .hero-info{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .hero-pill{
   display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 13px;border-radius:999px;
-  background:#fff;border:1px solid #E2D8F1;font-size:12px;line-height:1.45;font-weight:700;
-  color:var(--purple-dark);white-space:nowrap;
+  background:var(--surface);border:1px solid var(--line-input);font-size:12px;line-height:1.45;font-weight:700;
+  color:var(--accent-ink);white-space:nowrap;
 }
 .hero-pill b{font-weight:800}
-.hero-pill svg{width:13px;height:13px;flex-shrink:0;color:var(--purple)}
+.hero-pill svg{width:13px;height:13px;flex-shrink:0;color:var(--accent-ink)}
 @media (min-width:768px){ .hero-pill{font-size:13px;padding:6px 15px} }
 .hero-share{
-  background:var(--purple-soft);border-color:#D6C5EE;color:var(--purple-dark);cursor:pointer;
+  background:var(--purple-soft);border-color:var(--accent-border);color:var(--accent-ink);cursor:pointer;
   transition:border-color .2s,background .2s,transform .2s;
 }
-.hero-share:hover{border-color:var(--purple);background:#fff;transform:translateY(-2px)}
+.hero-share:hover{border-color:var(--purple);background:var(--surface);transform:translateY(-2px)}
 
 /* ==========================================================================
    4. 다가오는 일정
    ========================================================================== */
-.cal-sec{padding:18px 0 30px;background:linear-gradient(180deg,#FAF8FD 0%,#F7F3FB 100%)}
+.cal-sec{padding:18px 0 30px;background:var(--cal-sec-bg)}
 @media (min-width:768px){ .cal-sec{padding:30px 0 46px} }
 .cal-up{
-  background:#fff;border:1px solid var(--line);border-radius:20px;
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
   padding:14px 14px 13px;margin:0 0 14px;
   box-shadow:0 18px 36px -30px rgba(53,24,104,.35);
 }
@@ -226,14 +392,14 @@ main{flex:1}
 .cal-up-list{display:flex;flex-wrap:wrap;gap:7px}
 .cal-up-item{
   display:inline-flex;align-items:center;gap:7px;max-width:100%;min-width:0;
-  padding:7px 12px 7px 10px;border:1.5px solid #E9DFF5;border-radius:999px;background:#FDFBFF;
+  padding:7px 12px 7px 10px;border:1.5px solid var(--up-item-border);border-radius:999px;background:var(--surface-subtle);
   color:var(--ink-2);font-size:12px;line-height:1.4;font-weight:600;text-align:left;cursor:pointer;
   transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;
 }
 @media (min-width:768px){ .cal-up-item{font-size:13px;padding:8px 15px 8px 12px} }
-.cal-up-item:hover{border-color:var(--purple);background:#fff;transform:translateY(-1px);box-shadow:0 10px 18px -14px rgba(105,51,171,.55)}
+.cal-up-item:hover{border-color:var(--purple);background:var(--surface);transform:translateY(-1px);box-shadow:0 10px 18px -14px rgba(105,51,171,.55)}
 .cal-up-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%}
-.cal-up-date{flex:0 0 auto;font-weight:800;color:var(--purple-dark);white-space:nowrap}
+.cal-up-date{flex:0 0 auto;font-weight:800;color:var(--accent-ink);white-space:nowrap}
 .cal-up-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:700}
 .cal-up-empty{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}
 
@@ -241,27 +407,28 @@ main{flex:1}
    5. 메인 달력 + 선택한 날짜 상세 패널
    ========================================================================== */
 .cal-wrap{
-  background:#fff;border:1px solid var(--line);border-radius:22px;
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
   box-shadow:0 24px 50px -36px rgba(53,24,104,.38);overflow:hidden;
+  scroll-margin-top:calc(var(--header-h) + var(--utility-h) + 10px);
 }
-.cal-head{display:flex;align-items:center;gap:8px;padding:12px 12px;border-bottom:1px solid #EFE9F7;background:#FEFDFF}
+.cal-head{display:flex;align-items:center;gap:8px;padding:12px 12px;border-bottom:1px solid var(--line-soft);background:var(--surface-head)}
 @media (min-width:768px){ .cal-head{padding:16px 22px;gap:10px} }
 .cal-nav{
   display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;
-  border:1px solid #E2D8F0;border-radius:999px;background:#fff;color:var(--ink-2);
+  border:1px solid var(--line-input);border-radius:999px;background:var(--surface);color:var(--ink-2);
   font-size:20px;line-height:1;cursor:pointer;font-family:inherit;
   transition:border-color .2s,color .2s,background .2s;
 }
-.cal-nav:hover:not(:disabled){border-color:var(--purple);color:var(--purple-dark);background:var(--purple-soft)}
+.cal-nav:hover:not(:disabled){border-color:var(--purple);color:var(--accent-ink);background:var(--purple-soft)}
 .cal-nav:disabled{opacity:.3;cursor:default}
 .cal-title{margin:0;flex:1;text-align:center;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 @media (min-width:768px){ .cal-title{font-size:23px} }
 .cal-today{
-  flex:0 0 auto;height:34px;padding:0 13px;border:1px solid #E2D8F0;border-radius:999px;background:#fff;
+  flex:0 0 auto;height:34px;padding:0 13px;border:1px solid var(--line-input);border-radius:999px;background:var(--surface);
   color:var(--ink-2);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
   transition:border-color .2s,color .2s,background .2s;
 }
-.cal-today:hover{border-color:var(--purple);color:var(--purple-dark);background:var(--purple-soft)}
+.cal-today:hover{border-color:var(--purple);color:var(--accent-ink);background:var(--purple-soft)}
 .cal-body{display:grid;grid-template-columns:minmax(0,1fr)}
 @media (min-width:1024px){ .cal-body{grid-template-columns:minmax(0,1fr) 372px} }
 .cal-grid{padding:10px 8px 14px;min-width:0}
@@ -269,30 +436,30 @@ main{flex:1}
 .cal-week,.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 @media (min-width:768px){ .cal-week,.cal-days{gap:6px} }
 .cal-week div{padding:2px 0 6px;text-align:center;font-size:11.5px;font-weight:800;color:var(--muted)}
-.cal-week div:first-child{color:#C53030}
-.cal-week div:last-child{color:#2563EB}
+.cal-week div:first-child{color:var(--sun-text)}
+.cal-week div:last-child{color:var(--sat-text)}
 @media (min-width:768px){ .cal-week div{font-size:13px} }
 .cal-day{
   position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;
-  min-height:56px;padding:5px 4px 5px;border:1px solid #EFE9F7;border-radius:11px;background:#fff;
+  min-height:56px;padding:5px 4px 5px;border:1px solid var(--line-soft);border-radius:11px;background:var(--surface);
   cursor:pointer;text-align:left;font-family:inherit;
   transition:border-color .15s,background .15s,box-shadow .15s;
 }
 @media (min-width:768px){ .cal-day{min-height:84px;padding:8px 8px 7px;gap:4px;border-radius:12px} }
-.cal-day:hover{border-color:rgba(105,51,171,.45);background:#FCFAFF}
+.cal-day:hover{border-color:var(--day-hover-border);background:var(--surface-hover)}
 .cal-day.empty{border-color:transparent;background:transparent;cursor:default;pointer-events:none}
-.cal-day.noev{background:#FDFCFF}
+.cal-day.noev{background:var(--surface-subtle)}
 .cal-day .d{font-size:12.5px;font-weight:800;color:var(--ink-2);line-height:1.2}
 @media (min-width:768px){ .cal-day .d{font-size:14.5px} }
-.cal-day.sun .d{color:#C53030}
-.cal-day.sat .d{color:#2563EB}
-.cal-day.holiday .d{color:#C53030}
+.cal-day.sun .d{color:var(--sun-text)}
+.cal-day.sat .d{color:var(--sat-text)}
+.cal-day.holiday .d{color:var(--holiday-ink)}
 .cal-day.is-today{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple) inset}
-.cal-day.is-today .d{color:var(--purple-dark)}
-.cal-day.is-today .d::after{content:"오늘";display:inline-block;margin-left:3px;font-size:8.5px;font-weight:800;color:var(--purple-dark);vertical-align:1px}
+.cal-day.is-today .d{color:var(--accent-ink)}
+.cal-day.is-today .d::after{content:"오늘";display:inline-block;margin-left:3px;font-size:8.5px;font-weight:800;color:var(--accent-ink);vertical-align:1px}
 @media (min-width:768px){ .cal-day.is-today .d::after{font-size:10px} }
 .cal-day.is-sel{background:var(--purple-soft);border-color:var(--purple);box-shadow:0 0 0 1px var(--purple) inset}
-.cal-day.is-sel .d{color:var(--purple-dark)}
+.cal-day.is-sel .d{color:var(--accent-ink)}
 .cal-day .chips{display:flex;flex-wrap:wrap;gap:2px;width:100%;align-content:flex-start}
 .cal-chip{
   display:block;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
@@ -301,67 +468,67 @@ main{flex:1}
 @media (min-width:768px){ .cal-chip{font-size:10.5px;padding:1px 6px} }
 @media (min-width:640px){ .cal-chip.cal-chip-extra{display:none} }
 /* 카테고리별 색 — 연한 배경 + 진한 글씨 */
-.cal-chip.k-class{background:#E3EDFF;color:#1D4ED8}
-.cal-chip.k-special{background:#EFE7FA;color:#53268C}
-.cal-chip.k-exam{background:#FFEDD9;color:#C2410C}
-.cal-chip.k-event{background:#FCE7F3;color:#BE185D}
-.cal-chip.k-consult{background:#D9F4EE;color:#0F766E}
-.cal-chip.k-off{background:#EDF1F6;color:#475569}
-.cal-chip.k-holiday{background:#FDE7E7;color:#B91C1C}
+.cal-chip.k-class{background:var(--chip-class-bg);color:var(--chip-class-ink)}
+.cal-chip.k-special{background:var(--chip-special-bg);color:var(--chip-special-ink)}
+.cal-chip.k-exam{background:var(--chip-exam-bg);color:var(--chip-exam-ink)}
+.cal-chip.k-event{background:var(--chip-event-bg);color:var(--chip-event-ink)}
+.cal-chip.k-consult{background:var(--chip-consult-bg);color:var(--chip-consult-ink)}
+.cal-chip.k-off{background:var(--chip-off-bg);color:var(--chip-off-ink)}
+.cal-chip.k-holiday{background:var(--chip-holiday-bg);color:var(--chip-holiday-ink)}
 /* 모바일에서는 칩을 카테고리 색 점으로 */
 @media (max-width:639px){
   .cal-day .chips{gap:3px;justify-content:center;padding-top:1px}
   .cal-chip{width:7.5px;height:7.5px;min-width:7.5px;flex:0 0 7.5px;padding:0;border-radius:50%;font-size:0;line-height:0;box-shadow:0 0 0 1px rgba(255,255,255,.8)}
-  .cal-chip.k-class{background:#2563EB}
-  .cal-chip.k-special{background:#6933AB}
-  .cal-chip.k-exam{background:#EA580C}
-  .cal-chip.k-event{background:#DB2777}
-  .cal-chip.k-consult{background:#0D9488}
-  .cal-chip.k-off{background:#64748B}
-  .cal-chip.k-holiday{background:#DC2626}
+  .cal-chip.k-class{background:var(--cat-class)}
+  .cal-chip.k-special{background:var(--cat-special)}
+  .cal-chip.k-exam{background:var(--cat-exam)}
+  .cal-chip.k-event{background:var(--cat-event)}
+  .cal-chip.k-consult{background:var(--cat-consult)}
+  .cal-chip.k-off{background:var(--cat-off)}
+  .cal-chip.k-holiday{background:var(--cat-holiday)}
 }
 
-.cal-detail{border-top:1px solid #EFE9F7;padding:16px 16px 20px;background:#FCFAFF;min-width:0}
-@media (min-width:1024px){ .cal-detail{border-top:0;border-left:1px solid #EFE9F7;padding:22px 22px 24px} }
+.cal-detail{border-top:1px solid var(--line-soft);padding:16px 16px 20px;background:var(--surface-detail);min-width:0}
+@media (min-width:1024px){ .cal-detail{border-top:0;border-left:1px solid var(--line-soft);padding:22px 22px 24px} }
 .cal-d-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px}
 .cal-d-date{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 @media (min-width:768px){ .cal-d-date{font-size:23px} }
-.cal-d-wd{font-size:13px;font-weight:700;color:var(--purple-dark)}
-.cal-d-wd.is-holiday{color:#B91C1C}
+.cal-d-wd{font-size:13px;font-weight:700;color:var(--accent-ink)}
+.cal-d-wd.is-holiday{color:var(--holiday-ink)}
 .cal-ev{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .cal-ev-item{
-  padding:13px 14px 14px;border:1px solid #EBE4F5;border-radius:14px;background:#fff;
+  padding:13px 14px 14px;border:1px solid var(--ev-border);border-radius:14px;background:var(--surface);
   box-shadow:0 10px 22px -22px rgba(53,24,104,.35);
 }
-.cal-ev-item.k-holiday{background:#FFFAFA;border-color:#F6DADA;box-shadow:none}
-.cal-ev-item.k-off{background:#FBFCFE;border-color:#E3E9F1;box-shadow:none}
+.cal-ev-item.k-holiday{background:var(--ev-holiday-bg);border-color:var(--ev-holiday-border);box-shadow:none}
+.cal-ev-item.k-off{background:var(--ev-off-bg);border-color:var(--ev-off-border);box-shadow:none}
 .cal-ev-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
 .cal-ev-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10.5px;line-height:1.55;font-weight:800;letter-spacing:.01em}
-.cal-ev-badge.k-class{background:#E3EDFF;color:#1D4ED8}
-.cal-ev-badge.k-special{background:#EFE7FA;color:#53268C}
-.cal-ev-badge.k-exam{background:#FFEDD9;color:#C2410C}
-.cal-ev-badge.k-event{background:#FCE7F3;color:#BE185D}
-.cal-ev-badge.k-consult{background:#D9F4EE;color:#0F766E}
-.cal-ev-badge.k-off{background:#EDF1F6;color:#475569}
-.cal-ev-badge.k-holiday{background:#FDE7E7;color:#B91C1C}
+.cal-ev-badge.k-class{background:var(--chip-class-bg);color:var(--chip-class-ink)}
+.cal-ev-badge.k-special{background:var(--chip-special-bg);color:var(--chip-special-ink)}
+.cal-ev-badge.k-exam{background:var(--chip-exam-bg);color:var(--chip-exam-ink)}
+.cal-ev-badge.k-event{background:var(--chip-event-bg);color:var(--chip-event-ink)}
+.cal-ev-badge.k-consult{background:var(--chip-consult-bg);color:var(--chip-consult-ink)}
+.cal-ev-badge.k-off{background:var(--chip-off-bg);color:var(--chip-off-ink)}
+.cal-ev-badge.k-holiday{background:var(--chip-holiday-bg);color:var(--chip-holiday-ink)}
 .cal-ev-time{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--ink-2)}
-.cal-ev-time svg{width:12px;height:12px;color:var(--purple);flex-shrink:0}
+.cal-ev-time svg{width:12px;height:12px;color:var(--accent-ink);flex-shrink:0}
 .cal-ev-item h4{margin:7px 0 0;font-size:15px;font-weight:800;line-height:1.45;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
 .cal-ev-item p{margin:4px 0 0;font-size:12.5px;line-height:1.68;font-weight:500;color:var(--ink-2);word-break:keep-all}
 .cal-ev-items{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:0}
-.cal-ev-items li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;line-height:1.55;padding:5px 0;border-top:1px dashed #E9E1F4}
-.cal-ev-items li:first-child{border-top:1px solid #E9E1F4}
+.cal-ev-items li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;line-height:1.55;padding:5px 0;border-top:1px dashed var(--line)}
+.cal-ev-items li:first-child{border-top:1px solid var(--line)}
 .cal-ev-items .nm{font-weight:700;color:var(--ink-2);white-space:nowrap}
 .cal-ev-items .sub{color:var(--muted);font-weight:500;text-align:right}
 .cal-ev-link{
   display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:7px 12px;border-radius:999px;
-  background:var(--purple-soft);color:var(--purple-dark);font-size:12px;font-weight:800;
+  background:var(--purple-soft);color:var(--accent-ink);font-size:12px;font-weight:800;
   transition:background .2s,color .2s;
 }
 .cal-ev-link:hover{background:var(--purple);color:#fff}
 .cal-ev-link svg{width:12px;height:12px}
-.cal-empty{margin:0;font-size:13px;line-height:1.7;color:var(--muted);padding:13px 14px;border:1px dashed #DCD1EC;border-radius:14px;background:#fff}
-.cal-note{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--warm);font-size:12px;line-height:1.6;color:#8A5A12;word-break:keep-all}
+.cal-empty{margin:0;font-size:13px;line-height:1.7;color:var(--muted);padding:13px 14px;border:1px dashed var(--dash-border);border-radius:14px;background:var(--surface)}
+.cal-note{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--warm);font-size:12px;line-height:1.6;color:var(--warm-ink);word-break:keep-all}
 .cal-note[hidden]{display:none}
 .cal-footnote{margin:12px 4px 0;font-size:11.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
 @media (min-width:768px){ .cal-footnote{font-size:12px;margin-top:14px} }
@@ -369,10 +536,10 @@ main{flex:1}
 /* ==========================================================================
    6. 하단 — 카테고리 범례 · 공유(링크 복사 + Web Share) · 바로가기
    ========================================================================== */
-.share-sec{background:#fff;border-top:1px solid var(--line);padding:24px 0 30px}
+.share-sec{background:var(--surface);border-top:1px solid var(--line);padding:24px 0 30px}
 @media (min-width:768px){ .share-sec{padding:34px 0 44px} }
 .share-card{
-  background:linear-gradient(140deg,#F8F4FE 0%,#FFFBF5 100%);
+  background:var(--share-bg);
   border:1px solid var(--line);border-radius:22px;padding:18px 16px;
 }
 @media (min-width:768px){ .share-card{padding:24px 28px} }
@@ -398,16 +565,24 @@ main{flex:1}
 .cal-up-dot.k-consult{background:var(--cat-consult)}
 .cal-up-dot.k-off{background:var(--cat-off)}
 .cal-up-dot.k-holiday{background:var(--cat-holiday)}
-.cal-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.cal-actions{display:flex;flex-wrap:nowrap;justify-content:center;align-items:stretch;gap:8px;margin-top:16px}
 @media (min-width:768px){ .cal-actions{margin-top:20px;gap:10px} }
+@media (max-width:767px){
+  .cal-actions .cal-act{padding:12px 14px;font-size:12.5px;white-space:nowrap}
+  .cal-actions .cal-act.is-main{flex:1 1 auto;min-width:0}
+  .cal-actions .cal-act:not(.is-main){flex:0 0 auto}
+}
+@media (max-width:359px){
+  .cal-actions .cal-act{padding:11px 9px;font-size:11.5px;gap:4px}
+}
 .cal-act{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:12px 20px;
-  border-radius:999px;border:1.5px solid #E2D8F0;background:#fff;color:var(--ink-2);
+  border-radius:999px;border:1.5px solid var(--line-input);background:var(--surface);color:var(--ink-2);
   font-family:inherit;font-size:13px;line-height:1.3;font-weight:700;cursor:pointer;
   transition:border-color .2s,color .2s,background .2s,transform .2s,box-shadow .2s;
 }
 @media (min-width:768px){ .cal-act{font-size:14px;padding:13px 24px} }
-.cal-act:hover{border-color:var(--purple);color:var(--purple-dark);background:var(--purple-soft);transform:translateY(-2px);box-shadow:0 14px 22px -18px rgba(105,51,171,.6)}
+.cal-act:hover{border-color:var(--purple);color:var(--accent-ink);background:var(--purple-soft);transform:translateY(-2px);box-shadow:0 14px 22px -18px rgba(105,51,171,.6)}
 .cal-act.is-main{background:var(--purple);border-color:var(--purple);color:#fff}
 .cal-act.is-main:hover{background:var(--purple-dark);border-color:var(--purple-dark);color:#fff}
 .cal-act[hidden]{display:none}
@@ -416,7 +591,7 @@ main{flex:1}
 .cal-share-note strong{font-weight:800;color:var(--ink)}
 .cal-toast{
   position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;max-width:calc(100% - 32px);
-  padding:11px 18px;border-radius:999px;background:rgba(34,26,49,.94);color:#fff;font-size:13px;
+  padding:11px 18px;border-radius:999px;background:var(--toast-bg);color:#fff;font-size:13px;
   font-weight:700;line-height:1.4;text-align:center;box-shadow:0 14px 28px -14px rgba(34,26,49,.7);
   animation:calToastIn .2s ease-out;
 }
@@ -430,12 +605,12 @@ main{flex:1}
 @media (min-width:768px){ .links-grid{gap:10px} }
 .cal-link{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:11px 18px;
-  border-radius:999px;border:1.5px solid #E2D8F0;background:#fff;color:var(--ink-2);
+  border-radius:999px;border:1.5px solid var(--line-input);background:var(--surface);color:var(--ink-2);
   font-size:13px;line-height:1.3;font-weight:700;
   transition:border-color .2s,color .2s,background .2s,transform .2s,box-shadow .2s;
 }
 @media (min-width:768px){ .cal-link{font-size:14px;padding:12px 22px} }
-.cal-link:hover{border-color:var(--purple);color:var(--purple-dark);background:var(--purple-soft);transform:translateY(-2px);box-shadow:0 14px 22px -18px rgba(105,51,171,.6)}
+.cal-link:hover{border-color:var(--purple);color:var(--accent-ink);background:var(--purple-soft);transform:translateY(-2px);box-shadow:0 14px 22px -18px rgba(105,51,171,.6)}
 .cal-link.is-accent{background:var(--purple);border-color:var(--purple);color:#fff}
 .cal-link.is-accent:hover{background:var(--purple-dark);border-color:var(--purple-dark);color:#fff}
 .cal-link svg{width:15px;height:15px;flex-shrink:0}
@@ -444,7 +619,7 @@ main{flex:1}
 /* ==========================================================================
    7. Contact Us 푸터
    ========================================================================== */
-.site-footer{background:#221A31;color:#D9D0EA;padding:30px 0 24px}
+.site-footer{background:var(--footer-bg);color:#D9D0EA;padding:30px 0 24px}
 @media (min-width:768px){ .site-footer{padding:44px 0 26px} }
 .footer-grid{display:grid;grid-template-columns:1fr;gap:24px}
 @media (min-width:640px) and (max-width:899px){
@@ -471,9 +646,44 @@ main{flex:1}
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;margin-top:26px;padding-top:16px;
   border-top:1px solid rgba(255,255,255,.12);font-size:11.5px;color:#9C8FB8;
 }
+
+/* ==========================================================================
+   8. 테마 토글 · 모바일 하단 고정 탭 바 (<= 768px)
+   ========================================================================== */
+.theme-toggle{cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.theme-toggle:hover{border-color:var(--purple);background:var(--surface);transform:translateY(-2px)}
+.theme-toggle .ic-sun{display:none}
+.theme-toggle[data-dark="true"] .ic-moon{display:none}
+.theme-toggle[data-dark="true"] .ic-sun{display:inline-block}
+
+.bottom-nav{display:none}
+@media (max-width:768px){
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+    background:var(--nav-bg);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid var(--line-input);
+    padding-bottom:env(safe-area-inset-bottom);
+    box-shadow:0 -10px 24px -18px rgba(34,16,66,.45);
+  }
+  .bn-item{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:58px;padding:7px 2px 8px;margin:0;border:0;background:transparent;
+    color:var(--nav-ink);font-family:inherit;font-size:10.5px;line-height:1.2;font-weight:700;
+    letter-spacing:-.02em;text-align:center;text-decoration:none;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:color .15s;
+  }
+  .bn-item svg{width:22px;height:22px;flex-shrink:0}
+  .bn-item:active{color:var(--accent-ink)}
+  .bn-item.bn-tel{color:var(--accent-ink)}
+  body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .cal-toast{bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media (min-width:769px){ .bottom-nav{display:none} }
 @media print{
-  .site-header,.mobile-menu,.cal-actions,.cal-share-note,.links,.cal-toast,.hero-share,.menu-toggle{display:none!important}
-  body{padding-top:0}
+  .site-header,.mobile-menu,.cal-actions,.cal-share-note,.links,.cal-toast,.hero-share,.theme-toggle,.menu-toggle,.bottom-nav{display:none!important}
+  body{padding-top:0;padding-bottom:0}
 }
 </style>
 </head>
@@ -549,6 +759,11 @@ main{flex:1}
       <button type="button" class="hero-pill hero-share" data-share-copy>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         캘린더 공유 링크 복사
+      </button>
+      <button type="button" class="hero-pill theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false" data-dark="false">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span id="themeToggleLabel">다크 모드</span>
       </button>
     </div>
   </div>
@@ -631,7 +846,7 @@ main{flex:1}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             캘린더 공유 링크 복사
           </button>
-          <button type="button" class="cal-act" id="calShareNative" hidden>
+          <button type="button" class="cal-act" id="calShareNative">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
             공유하기
           </button>
@@ -642,25 +857,29 @@ main{flex:1}
       <nav class="links" aria-label="쏘윌아이영어학원 바로가기">
         <h2 class="links-title">쏘윌아이영어학원 더 둘러보기</h2>
         <div class="links-grid">
-          <a class="cal-link is-accent" href="https://shaonenglish.github.io/sowill-payroll/admission/" target="_blank" rel="noopener noreferrer">
+          <a class="cal-link" href="https://shaonenglish.github.io/sowill-payroll/admission/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
             입학원서
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
           </a>
           <a class="cal-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf2rFqV-fZWLh4_eHGMK6cXXDwmBJGc6jm12jIEJsMyJShFWw/viewform" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/><path d="M9.5 3.5L12 5.5l2.5-2M9.5 20.5L12 18.5l2.5 2"/></svg>
             겨울특강 신청
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
           </a>
           <a class="cal-link" href="https://m.blog.naver.com/sowilli_english" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
             네이버 블로그
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
           </a>
           <a class="cal-link" href="https://sowilliedu.imweb.me/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             교재몰
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
           </a>
           <a class="cal-link" href="https://shaonenglish.github.io/sowill-payroll/timetable/" target="_blank" rel="noopener noreferrer" title="강사·관리자용 시간표">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             학원 관리홈피 <span class="sub">(강사·관리자용)</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="cal-link is-accent" href="tel:02-875-5756" aria-label="상담 전화 02-875-5756">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            상담 전화
           </a>
         </div>
       </nav>
@@ -710,6 +929,30 @@ main{flex:1}
     </div>
   </div>
 </footer>
+
+<!-- 모바일 하단 고정 탭 바 (<= 768px) -->
+<nav class="bottom-nav" aria-label="빠른 이동">
+  <button type="button" class="bn-item" id="bnCalendar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>캘린더</span>
+  </button>
+  <a class="bn-item" href="https://docs.google.com/forms/d/e/1FAIpQLSf2rFqV-fZWLh4_eHGMK6cXXDwmBJGc6jm12jIEJsMyJShFWw/viewform" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/><path d="M9.5 3.5L12 5.5l2.5-2M9.5 20.5L12 18.5l2.5 2"/></svg>
+    <span>겨울특강</span>
+  </a>
+  <a class="bn-item" href="../admission/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+    <span>입학원서</span>
+  </a>
+  <a class="bn-item" href="https://m.blog.naver.com/sowilli_english" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
+    <span>블로그</span>
+  </a>
+  <a class="bn-item bn-tel" href="tel:02-875-5756">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>상담문의</span>
+  </a>
+</nav>
 
 <div class="cal-toast" id="calToast" role="status" aria-live="polite" hidden></div>
 
@@ -1141,8 +1384,8 @@ const EVENTS = [
     document.body.removeChild(ta);
     return ok;
   }
-  function copyLink(){
-    var done = function(){ showToast('복사했어요! 카카오톡에 붙여넣기 하세요'); };
+  function copyLink(msg){
+    var done = function(){ showToast(msg || '복사했어요! 카카오톡에 붙여넣기 하세요'); };
     var fail = function(){
       if (fallbackCopy(SHARE_URL)) done();
       else showToast('주소를 복사하지 못했어요: ' + SHARE_URL);
@@ -1152,17 +1395,23 @@ const EVENTS = [
     } else fail();
   }
   var copyBtns = document.querySelectorAll('[data-share-copy]');
-  for (var cb = 0; cb < copyBtns.length; cb++) copyBtns[cb].addEventListener('click', copyLink);
+  for (var cb = 0; cb < copyBtns.length; cb++) copyBtns[cb].addEventListener('click', function(){ copyLink(); });
 
   var nativeBtn = document.getElementById('calShareNative');
-  if (nativeBtn && navigator.share){
-    nativeBtn.hidden = false;
+  if (nativeBtn){
     nativeBtn.addEventListener('click', function(){
-      navigator.share({
-        title: '쏘윌아이 캘린더',
-        text: '2027 겨울특강부터 신학기 개강까지 — 쏘윌아이영어학원 학원 일정을 한눈에 확인하세요.',
-        url: SHARE_URL
-      }).catch(function(){});
+      if (navigator.share){
+        navigator.share({
+          title: '쏘윌아이 캘린더',
+          text: '2027 겨울특강부터 신학기 개강까지 — 쏘윌아이영어학원 학원 일정을 한눈에 확인하세요.',
+          url: SHARE_URL
+        }).catch(function(err){
+          if (err && err.name === 'AbortError') return;
+          copyLink('공유를 열지 못해 링크를 복사했어요');
+        });
+      } else {
+        copyLink('이 브라우저는 공유를 지원하지 않아 링크를 복사했어요');
+      }
     });
   }
 })();
@@ -1188,6 +1437,58 @@ const EVENTS = [
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && menu.classList.contains('is-open')){ setOpen(false); toggle.focus(); }
   });
+})();
+
+/* ==========================================================================
+   4) 모바일 하단 탭 바(캘린더 스크롤) · 다크 모드 토글
+   ========================================================================== */
+(function(){
+  var bnCal = document.getElementById('bnCalendar');
+  if (bnCal){
+    bnCal.addEventListener('click', function(){
+      var wrap = document.querySelector('.cal-wrap');
+      if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+})();
+
+(function(){
+  var root = document.documentElement;
+  var KEY = 'sowillCalTheme';
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var btn = document.getElementById('themeToggle');
+  var lbl = document.getElementById('themeToggleLabel');
+  if (!btn) return;
+  function stored(){
+    try { var v = localStorage.getItem(KEY); return (v === 'dark' || v === 'light') ? v : null; }
+    catch (e) { return null; }
+  }
+  function effective(){
+    var s = stored();
+    if (s) return s;
+    return (mq && mq.matches) ? 'dark' : 'light';
+  }
+  function apply(){
+    var s = stored();
+    var t = effective();
+    if (s) root.setAttribute('data-theme', s);
+    else root.removeAttribute('data-theme');
+    var dark = (t === 'dark');
+    btn.setAttribute('data-dark', dark ? 'true' : 'false');
+    btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+    if (lbl) lbl.textContent = dark ? '라이트 모드' : '다크 모드';
+  }
+  btn.addEventListener('click', function(){
+    var next = (effective() === 'dark') ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    apply();
+  });
+  if (mq){
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+    else if (mq.addListener) mq.addListener(apply);
+  }
+  apply();
 })();
 </script>
 </body>
