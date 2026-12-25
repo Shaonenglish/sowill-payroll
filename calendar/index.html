@@ -598,6 +598,25 @@ main{flex:1}
 .cal-toast[hidden]{display:none}
 @keyframes calToastIn{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 
+/* 선생님 · 프로그램 요약 섹션 */
+.tp-sec{padding:26px 0 4px}
+@media (min-width:768px){ .tp-sec{padding:36px 0 6px} }
+.tp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tp-eyebrow{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent-ink);text-transform:uppercase}
+.tp-title{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+@media (min-width:768px){ .tp-title{font-size:26px} }
+.tp-sub{margin:4px 0 0;font-size:13px;color:var(--muted);font-weight:600}
+.tp-more{font-size:13px;font-weight:800;color:var(--accent-ink);border:1.5px solid var(--accent-border);background:var(--surface);border-radius:999px;padding:9px 16px;white-space:nowrap;transition:background .2s,border-color .2s}
+.tp-more:hover{background:var(--purple-soft);border-color:var(--purple)}
+.tp-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:820px){ .tp-grid{grid-template-columns:1fr 1fr 1.15fr} }
+.tp-card{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line-input);border-radius:18px;padding:16px 16px 14px;box-shadow:0 14px 28px -24px rgba(53,24,104,.5)}
+.tp-avatar{flex:0 0 44px;width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;font-style:italic;background:var(--purple-soft);color:var(--accent-ink);border:1px solid var(--accent-border)}
+.tp-role{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#fff;background:var(--purple);border-radius:999px;padding:2px 9px}
+.tp-name{margin:5px 0 0;font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.tp-desc{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.tp-card-prog{flex-direction:column;gap:6px;background:var(--hero-bg);border-color:var(--accent-border)}
+.tp-badge{display:inline-block;font-size:10.5px;font-weight:800;color:var(--accent-ink);background:var(--surface);border:1px solid var(--accent-border);border-radius:999px;padding:3px 10px}
 .links{margin-top:26px}
 @media (min-width:768px){ .links{margin-top:36px} }
 .links-title{margin:0 0 12px;text-align:center;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
@@ -642,6 +661,11 @@ main{flex:1}
 .f-profile li::before{content:"";flex:0 0 5px;width:5px;height:5px;margin-top:7px;border-radius:50%;background:#8A6DC0}
 .f-label{color:#B9A6DC;font-weight:700}
 .f-note{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:#CBBFE2;word-break:keep-all}
+/* 로그인 진입 동선 */
+.util-login{color:var(--accent-ink);font-weight:700}
+.mobile-login .sub{font-size:11px;font-weight:600;color:var(--muted);margin-left:auto;margin-right:6px}
+.footer-bottom .f-login a{color:#E6DDF5;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(230,221,245,.45)}
+.footer-bottom .f-login a:hover{color:#fff}
 .footer-bottom{
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;margin-top:26px;padding-top:16px;
   border-top:1px solid rgba(255,255,255,.12);font-size:11.5px;color:#9C8FB8;
@@ -701,6 +725,10 @@ main{flex:1}
         <span>상담 및 컨설팅(예약제)</span>
       </div>
       <div class="utility-group">
+        <a class="util-login" href="../timetable/?mode=teacher">👩‍🏫 강사 로그인</a>
+        <span class="utility-sep" aria-hidden="true"></span>
+        <a class="util-login" href="../timetable/?mode=admin">👑 관리자 로그인</a>
+        <span class="utility-sep" aria-hidden="true"></span>
         <a href="https://www.instagram.com/sowilli05" target="_blank" rel="noopener noreferrer">인스타그램 @sowilli05 ↗</a>
         <span class="utility-sep" aria-hidden="true"></span>
         <a href="tel:02-875-5756">📞 02-875-5756</a>
@@ -714,6 +742,7 @@ main{flex:1}
         <img src="data:image/png;base64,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" alt="쏘윌아이영어학원 로고 — So will ELITE ENGLISH EDUCATION" width="421" height="171">
       </a>
       <nav class="main-nav" aria-label="주요 메뉴">
+        <a class="nav-link" href="../teachers/">선생님 소개</a>
         <a class="nav-link" href="https://shaonenglish.github.io/sowill-payroll/admission/" target="_blank" rel="noopener noreferrer">입학원서</a>
         <a class="nav-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf2rFqV-fZWLh4_eHGMK6cXXDwmBJGc6jm12jIEJsMyJShFWw/viewform" target="_blank" rel="noopener noreferrer">겨울특강 신청</a>
         <a class="nav-link" href="https://m.blog.naver.com/sowilli_english" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
@@ -731,10 +760,13 @@ main{flex:1}
 
   <div class="mobile-menu" id="mobileMenu">
     <div class="mobile-menu-inner">
+      <a class="mobile-link" href="../teachers/">👩‍🏫 선생님 소개 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
       <a class="mobile-link" href="https://shaonenglish.github.io/sowill-payroll/admission/" target="_blank" rel="noopener noreferrer">입학원서 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
       <a class="mobile-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf2rFqV-fZWLh4_eHGMK6cXXDwmBJGc6jm12jIEJsMyJShFWw/viewform" target="_blank" rel="noopener noreferrer">겨울특강 신청 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
       <a class="mobile-link" href="https://m.blog.naver.com/sowilli_english" target="_blank" rel="noopener noreferrer">네이버 블로그 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
       <a class="mobile-link" href="https://sowilliedu.imweb.me/" target="_blank" rel="noopener noreferrer">교재몰 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <a class="mobile-link mobile-login" href="../timetable/?mode=teacher">👩‍🏫 강사 로그인 <span class="sub">반별 숙제·Class Report</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <a class="mobile-link mobile-login" href="../timetable/?mode=admin">👑 관리자 로그인 <span class="sub">급여·전체 관리</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
       <a class="mobile-link mobile-tel" href="tel:02-875-5756">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         전화 02-875-5756
@@ -826,6 +858,45 @@ main{flex:1}
   </section>
 
   <!-- =======================================================================
+       선생님 · 프로그램 소개 (요약)
+       ======================================================================= -->
+  <section class="tp-sec" aria-labelledby="tpTitle">
+    <div class="container">
+      <div class="tp-head">
+        <div>
+          <p class="tp-eyebrow">Teachers &amp; Programs</p>
+          <h2 class="tp-title" id="tpTitle">선생님 · 프로그램</h2>
+          <p class="tp-sub">그룹수업과 개별 튜터링을 함께 운영합니다.</p>
+        </div>
+        <a class="tp-more" href="../teachers/">선생님 소개 자세히 보기 →</a>
+      </div>
+      <div class="tp-grid">
+        <article class="tp-card">
+          <div class="tp-avatar" aria-hidden="true">S</div>
+          <div>
+            <span class="tp-role">원장</span>
+            <h3 class="tp-name">Stella 원장</h3>
+            <p class="tp-desc">EBSe · EBSlang 초·중·성인 강의 · 25년 영어교육 경력 · 이화여대 교육학사 우등졸업 · 미국 교과과정 석사 · TESOL</p>
+          </div>
+        </article>
+        <article class="tp-card">
+          <div class="tp-avatar" aria-hidden="true">C</div>
+          <div>
+            <span class="tp-role">부원장</span>
+            <h3 class="tp-name">Clara 부원장</h3>
+            <p class="tp-desc">도서출판 마음토닥 · 1:1 화상영어 샤온잉글리쉬 · 파닉스·교재 커리큘럼</p>
+          </div>
+        </article>
+        <article class="tp-card tp-card-prog">
+          <span class="tp-badge">진행 중인 프로그램</span>
+          <h3 class="tp-name">그룹수업 + 개별 튜터링</h3>
+          <p class="tp-desc">또래와 함께하는 정규 그룹수업과, 학생 한 명의 수준·목표에 맞춘 1:1 개별 튜터링을 함께 운영합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
        하단 — 카테고리 범례 · 공유 · 바로가기
        ======================================================================= -->
   <section class="share-sec" aria-labelledby="shareTitle">
@@ -857,6 +928,10 @@ main{flex:1}
       <nav class="links" aria-label="쏘윌아이영어학원 바로가기">
         <h2 class="links-title">쏘윌아이영어학원 더 둘러보기</h2>
         <div class="links-grid">
+          <a class="cal-link" href="../teachers/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            선생님 · 프로그램 <span class="sub">그룹수업 · 개별 튜터링</span>
+          </a>
           <a class="cal-link" href="https://shaonenglish.github.io/sowill-payroll/admission/" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
             입학원서
@@ -873,9 +948,13 @@ main{flex:1}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
             교재몰
           </a>
-          <a class="cal-link" href="https://shaonenglish.github.io/sowill-payroll/timetable/" target="_blank" rel="noopener noreferrer" title="강사·관리자용 시간표">
+          <a class="cal-link" href="../timetable/?mode=teacher" title="강사 로그인 — 반별 숙제·Class Report">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            학원 관리홈피 <span class="sub">(강사·관리자용)</span>
+            강사 로그인 <span class="sub">반별 숙제·Class Report</span>
+          </a>
+          <a class="cal-link" href="../timetable/?mode=admin" title="관리자 로그인 — 급여·전체 관리">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            관리자 로그인 <span class="sub">급여·전체 관리</span>
           </a>
           <a class="cal-link is-accent" href="tel:02-875-5756" aria-label="상담 전화 02-875-5756">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -925,6 +1004,7 @@ main{flex:1}
 
     <div class="footer-bottom">
       <span>© 2026 쏘윌아이영어학원 So will ELITE ENGLISH EDUCATION</span>
+      <span class="f-login"><a href="../timetable/?mode=teacher">강사 로그인</a> · <a href="../timetable/?mode=admin">관리자 로그인</a></span>
       <span>서울특별시 관악구 관악로 287 401호 · 02-875-5756</span>
     </div>
   </div>
