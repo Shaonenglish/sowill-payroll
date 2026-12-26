@@ -687,10 +687,10 @@ body.mode-page { padding-bottom: 40px; background: #F7F5EF; }
       <div class="sub">2027년 1월 · 관리자 총괄 · 반별 현황 · 교재 · 수업일지 · 학생 관리</div>
     </div>
     <div class="h-nav" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
-      <a class="nav-link" href="../calendar/">📅 캘린더</a>
+      <a class="nav-link" href="../">📅 캘린더</a>
       <a class="nav-link" href="../teachers/" target="_blank" rel="noopener">👩‍🏫 선생님 소개</a>
       <a class="nav-link" href="?mode=teacher">👩‍🏫 반별 일지(강사)</a>
-      <a class="nav-link" href="../">💵 급여 계산기</a>
+      <a class="nav-link" href="../payroll/">💵 급여 계산기</a>
       <a class="nav-link" href="../admission/" target="_blank" rel="noopener">📝 입학원서</a>
       <button class="nav-link" type="button" id="lockBtn" style="cursor:pointer">🔒 잠금</button>
     </div>
@@ -3049,7 +3049,7 @@ function tjRenderGate(msg){
   root.className = 'mode-wrap tj-wrap';
   root.innerHTML = `
     <div class="mode-top">
-      <a class="mode-home" href="../calendar/">🏫 쏘윌아이영어학원 홈페이지</a>
+      <a class="mode-home" href="../">🏫 쏘윌아이영어학원 홈페이지</a>
       <a class="mode-home" href="?mode=admin">관리자 로그인 →</a>
     </div>
     <div class="tr-login">
@@ -3121,7 +3121,7 @@ function tjEnsureClass(){
 
 function tjTop(){
   return `<div class="mode-top">
-    <a class="mode-home" href="../calendar/">🏫 쏘윌아이영어학원 홈페이지</a>
+    <a class="mode-home" href="../">🏫 쏘윌아이영어학원 홈페이지</a>
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
       <a class="mode-home" href="../admission/" target="_blank" rel="noopener">📝 입학원서</a>
       <button type="button" class="mode-logout" onclick="tjLogout()">🔒 잠금</button>
